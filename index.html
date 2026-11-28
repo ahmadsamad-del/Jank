@@ -39,6 +39,9 @@
     .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
     .topbar { background: var(--white); border-bottom: 1px solid var(--line); }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+    .nav-links a { color: var(--muted); font-size: .93rem; font-weight: 700; text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.35rem; font-weight: 850; letter-spacing: -.06em; }
     .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; background: var(--green); color: white; font-size: 1.15rem; }
     .brand span:last-child span { color: var(--orange); }
@@ -55,9 +58,17 @@
     .button-orange { background: var(--orange); color: #28190f; }
     .button-orange:hover { background: #f09a61; }
     .button-small { min-height: 38px; padding: 7px 13px; font-size: .9rem; }
+    .text-button { padding: 0; border: 0; background: transparent; color: var(--green); font-weight: 750; text-decoration: underline; }
     .hero { position: relative; overflow: hidden; background: var(--green); color: white; }
     .hero::after { position: absolute; width: 370px; height: 370px; right: -100px; top: -155px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 50%; content: ""; box-shadow: 0 0 0 45px rgb(255 255 255 / 4%), 0 0 0 90px rgb(255 255 255 / 3%); }
-    .hero-inner { position: relative; z-index: 1; padding-block: 74px 68px; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 54px; padding-block: 68px; }
+    .hero-content { min-width: 0; }
+    .hero-visual { position: relative; min-width: 0; }
+    .hero-photo { display: block; width: 100%; height: 390px; object-fit: cover; object-position: center 32%; border: 7px solid rgb(255 255 255 / 20%); border-radius: 28px; background: linear-gradient(145deg, #d7ded6, #b9cbbf); }
+    .verified-card { position: absolute; right: -16px; bottom: 20px; padding: 13px 17px; border: 1px solid rgb(255 255 255 / 75%); border-radius: 14px; background: white; color: var(--ink); box-shadow: var(--shadow); font-size: .88rem; font-weight: 750; }
+    .verified-card span { display: block; color: var(--muted); font-size: .77rem; font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-actions .button-light { border-color: rgb(255 255 255 / 30%); background: transparent; color: white; }
     .eyebrow { margin: 0 0 12px; color: #f3b17d; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 720px; margin-bottom: 17px; font-size: clamp(2.4rem, 6vw, 4.25rem); line-height: 1.06; letter-spacing: -.055em; }
@@ -96,8 +107,11 @@
     .contact-number { color: var(--muted); font-size: .88rem; font-weight: 650; white-space: nowrap; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 7px; }
     .empty { grid-column: 1 / -1; padding: 35px 20px; border: 1px dashed #cdd5cc; border-radius: 15px; color: var(--muted); text-align: center; }
-    .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 62px; }
+    .how-section { padding-block: 54px 0; }
+    .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     .how-card { padding: 20px; border-radius: 15px; background: #f0f3ed; }
+    .how-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 13px; background: white; color: var(--green); font-size: 1.15rem; }
+    .how-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
     .how-card strong { display: block; margin-bottom: 5px; font-size: 1rem; }
     .how-card p { margin: 0; color: var(--muted); font-size: .9rem; }
     footer { padding-block: 22px; border-top: 1px solid var(--line); background: white; color: var(--muted); font-size: .86rem; }
@@ -124,19 +138,34 @@
     .admin-row-actions { display: flex; flex-wrap: wrap; gap: 7px; }
     .danger { color: #9d332c; }
     .admin-warning { margin: 15px 0 0; padding: 11px 12px; border-radius: 10px; background: #fff5e9; color: #70491f; font-size: .82rem; }
+    .dashboard { margin-block: 34px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow); }
+    .dashboard[hidden] { display: none; }
+    .dashboard h2 { margin-bottom: 5px; }
+    .dashboard-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .profile-photo-preview { width: 74px; height: 74px; border-radius: 18px; object-fit: cover; background: var(--green-soft); }
+    .message-list { display: grid; gap: 10px; }
+    .message-item { padding: 13px; border: 1px solid var(--line); border-radius: 11px; }
+    .message-item p { margin: 4px 0 0; color: var(--muted); white-space: pre-wrap; }
     .toast { position: fixed; z-index: 20; right: 20px; bottom: 20px; max-width: min(440px, calc(100% - 40px)); padding: 13px 17px; border-radius: 12px; background: var(--ink); color: white; box-shadow: var(--shadow); }
     .toast[hidden] { display: none; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
     @media (max-width: 850px) {
       .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-inner { gap: 30px; }
+      .hero-photo { height: 330px; }
     }
     @media (max-width: 600px) {
       .wrap { width: min(100% - 28px, 480px); }
       .nav { min-height: 66px; }
       .brand { font-size: 1.2rem; }
       .brand-mark { width: 34px; height: 34px; }
+      .nav { flex-wrap: wrap; padding-block: 10px; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 10px; padding-top: 5px; }
+      .nav-links a { font-size: .82rem; }
       .nav-actions .button { padding-inline: 12px; font-size: .87rem; }
-      .hero-inner { padding-block: 54px 48px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 30px; padding-block: 45px 42px; }
+      .hero-photo { height: min(390px, 85vw); }
+      .verified-card { right: 8px; bottom: 12px; }
       .hero-copy { font-size: 1rem; }
       .hero-search { flex-wrap: wrap; }
       .hero-search .button { width: 100%; }
@@ -162,30 +191,71 @@
         <span class="brand-mark" aria-hidden="true">J</span>
         <span>JANX<span>.</span></span>
       </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a><a href="#profils">Annuaire</a><a href="#messages" id="messagesNav">Messages</a>
+      </nav>
       <nav class="nav-actions" aria-label="Navigation principale">
-        <a class="button button-light button-small" href="#profils">Voir les profils</a>
-        <button class="button button-small" id="adminOpen" type="button">Espace admin</button>
+        <button class="button button-light button-small" id="authOpen" type="button">Connexion</button>
+        <button class="button button-small" id="adminOpen" type="button" hidden>Espace Admin</button>
+        <button class="button button-light button-small" id="logoutButton" type="button" hidden>Déconnexion</button>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="accueil">
     <div class="wrap hero-inner">
-      <p class="eyebrow">Des talents près de chez vous</p>
-      <h1>La bonne personne pour vous simplifier la vie.</h1>
-      <p class="hero-copy">Ménage, cuisine, garde d’enfants et aide à domicile : découvrez des profils complets, écoutez leur présentation et prenez contact en toute simplicité.</p>
-      <form class="hero-search" id="heroSearch">
-        <label class="sr-only" for="heroQuery">Rechercher un métier, un nom ou un quartier</label>
-        <input id="heroQuery" type="search" placeholder="Un métier, un nom ou un quartier…" autocomplete="off">
-        <button class="button button-orange" type="submit">Trouver un profil</button>
-      </form>
-      <div class="trust-row" aria-label="Avantages JANX">
-        <span>Profils détaillés</span><span>Bio écrite et vocale</span><span>Numéros protégés</span>
+      <div class="hero-content">
+        <p class="eyebrow">Des talents près de chez vous</p>
+        <h1>La bonne personne pour vous simplifier la vie.</h1>
+        <p class="hero-copy">Ménage, cuisine, garde d’enfants et aide à domicile : découvrez des profils complets, écoutez leur présentation et prenez contact en toute simplicité.</p>
+        <div class="hero-actions">
+          <a class="button button-orange" href="#profils">Trouver une femme de ménage</a>
+          <button class="button button-light" id="workOpen" type="button">Je cherche du travail</button>
+        </div>
+        <div class="trust-row" aria-label="Avantages JANX">
+          <span>Profils détaillés</span><span>Bio écrite et vocale</span><span>Numéros protégés</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1589156191108-c762ff4b96ab?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Femme africaine professionnelle souriante portant un voile" fetchpriority="high">
+        <div class="verified-card">✓ Profil vérifié<span>Awa · Sacré-Cœur</span></div>
       </div>
     </div>
   </section>
 
+  <section class="how-section wrap" aria-labelledby="howTitle">
+    <div class="section-heading"><div><p class="eyebrow" style="color:var(--orange)">Simple et humain</p><h2 id="howTitle">Comment ça marche</h2></div></div>
+    <div class="how">
+      <article class="how-card"><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></span><strong>Cherchez</strong><p>Comparez les expériences, quartiers et compétences des candidates.</p></article>
+      <article class="how-card"><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span><strong>Écoutez</strong><p>Découvrez leur présentation vocale et apprenez à les connaître.</p></article>
+      <article class="how-card"><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path><path d="M5 5h4"></path><path d="M5 5v4"></path></svg></span><strong>Discutez</strong><p>Échangez en toute simplicité et demandez un contact en toute confiance.</p></article>
+    </div>
+  </section>
+
   <main class="wrap">
+    <section class="dashboard" id="candidateDashboard" hidden aria-labelledby="candidateTitle">
+      <div class="dashboard-head"><div><p class="eyebrow" style="color:var(--orange)">Espace candidate</p><h2 id="candidateTitle">Créer / Modifier mon profil</h2><p class="form-note">Votre numéro reste privé dans l’annuaire public.</p></div><img id="photoPreview" class="profile-photo-preview" alt="Aperçu de la photo de profil" hidden></div>
+      <form id="candidateForm">
+        <div class="form-grid">
+          <div class="form-field"><label for="candidateName">Nom complet</label><input id="candidateName" required maxlength="80"></div>
+          <div class="form-field"><label for="candidatePhone">Mon numéro de téléphone</label><input id="candidatePhone" type="tel" required maxlength="30"></div>
+          <div class="form-field"><label for="candidateLocation">Quartier, ville</label><input id="candidateLocation" required maxlength="80" placeholder="Ex. Sacré-Cœur, Dakar"></div>
+          <div class="form-field"><label for="candidateSkills">Compétences</label><input id="candidateSkills" required maxlength="120" placeholder="Ménage, cuisine, garde d’enfants"></div>
+          <div class="form-field"><label for="candidateAvailability">Disponibilité</label><select id="candidateAvailability"><option>Disponible</option><option>Sous 2 semaines</option><option>Indisponible</option></select></div>
+          <div class="form-field"><label for="candidateExperience">Expérience (années)</label><input id="candidateExperience" type="number" min="0" max="60" value="0" required></div>
+          <div class="form-field"><label for="candidatePhoto">Photo de profil</label><input id="candidatePhoto" type="file" accept="image/*"></div>
+          <div class="form-field form-field-full"><label for="candidateBio">Ma présentation</label><textarea id="candidateBio" maxlength="600" required placeholder="Parlez de votre expérience et de vos services…"></textarea></div>
+          <div class="form-field form-field-full"><label for="candidateAudioFile">Importer une bio vocale (facultatif)</label><input id="candidateAudioFile" type="file" accept="audio/*"></div>
+          <div class="form-field form-field-full"><label>Enregistrer une bio vocale</label><div class="recording-tools"><button class="button button-light button-small" id="candidateRecordStart" type="button">● Enregistrer</button><button class="button button-light button-small" id="candidateRecordStop" type="button" disabled>■ Arrêter</button><button class="button button-light button-small" id="candidateAudioPlay" type="button" disabled>▶ Écouter</button><span class="recording-status" id="candidateRecordingStatus" aria-live="polite">Une présentation vocale est facultative.</span></div><audio id="candidateAudioPreview" controls hidden></audio></div>
+        </div>
+        <div class="form-actions"><button class="button" type="submit">Enregistrer mon profil</button></div>
+      </form>
+      <section id="candidateMessages" aria-labelledby="candidateMessagesTitle"><h3 id="candidateMessagesTitle">Mes messages et demandes de contact</h3><div class="message-list" id="candidateMessageList"></div></section>
+    </section>
+    <section class="dashboard" id="clientDashboard" hidden aria-labelledby="clientTitle">
+      <div class="dashboard-head"><div><p class="eyebrow" style="color:var(--orange)">Espace client</p><h2 id="clientTitle">Mes échanges</h2></div></div>
+      <div class="message-list" id="clientMessageList"></div>
+    </section>
     <section id="profils" aria-labelledby="profilesTitle">
       <div class="section-heading">
         <div>
@@ -209,16 +279,35 @@
       <div class="profiles" id="profilesList"></div>
     </section>
 
-    <section class="how" aria-label="Comment ça marche">
-      <article class="how-card"><strong>01 · Découvrez</strong><p>Comparez les expériences, compétences et disponibilités de chaque personne.</p></article>
-      <article class="how-card"><strong>02 · Écoutez</strong><p>Une présentation vocale vous permet de mieux connaître la personne, à son rythme.</p></article>
-      <article class="how-card"><strong>03 · Contactez</strong><p>Demandez à JANX de vous mettre en contact ou révélez le numéro lorsque vous le souhaitez.</p></article>
-    </section>
   </main>
 
   <footer>
     <div class="wrap footer-inner"><span>© <span id="year"></span> JANX · La confiance commence par une rencontre.</span><span>Une question ? <a href="mailto:bonjour@janx.ci">bonjour@janx.ci</a></span></div>
   </footer>
+
+  <section class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+    <div class="panel">
+      <div class="panel-head"><div><h2 id="authTitle">Connexion / Inscription</h2><p>Créez un compte JANX ou connectez-vous.</p></div><button class="icon-button" id="authClose" type="button" aria-label="Fermer">×</button></div>
+      <form id="authForm">
+        <div class="form-grid">
+          <div class="form-field form-field-full"><label for="authPhone">Téléphone ou identifiant administrateur</label><input id="authPhone" autocomplete="username" required placeholder="+221 77 000 00 00"></div>
+          <div class="form-field form-field-full"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6"></div>
+          <div class="form-field form-field-full" id="authRoleField"><label for="authRole">Je suis</label><select id="authRole"><option value="client">Client (Employeur)</option><option value="candidate">Candidate (Femme de ménage)</option></select></div>
+          <div class="form-field form-field-full" id="authNameField" hidden><label for="authName">Nom complet</label><input id="authName" maxlength="80" autocomplete="name"></div>
+        </div>
+        <p class="form-note" id="authHint">Pas encore de compte ? <button class="text-button" id="authModeToggle" type="button">Créer un compte</button></p>
+        <div class="form-actions"><button class="button" id="authSubmit" type="submit">Se connecter</button></div>
+      </form>
+      <p class="admin-warning">Prototype de démonstration : les comptes et les données sont stockés dans ce navigateur. Une authentification sûre et la protection des données nécessitent un serveur.</p>
+    </div>
+  </section>
+
+  <section class="overlay" id="messageOverlay" role="dialog" aria-modal="true" aria-labelledby="messageTitle" hidden>
+    <div class="panel">
+      <div class="panel-head"><div><h2 id="messageTitle">Écrire un message</h2><p id="messageSubtitle"></p></div><button class="icon-button" id="messageClose" type="button" aria-label="Fermer">×</button></div>
+      <form id="messageForm"><input type="hidden" id="messageProfileId"><div class="form-field"><label for="messageText">Votre message</label><textarea id="messageText" maxlength="1000" required placeholder="Bonjour, je souhaiterais échanger avec vous…"></textarea></div><div class="form-actions"><button class="button" type="submit">Envoyer</button></div></form>
+    </div>
+  </section>
 
   <section class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
     <div class="panel">
@@ -226,15 +315,6 @@
         <div><h2 id="adminTitle">Espace administrateur</h2><p id="adminSubtitle">Accès réservé à l’administrateur JANX.</p></div>
         <button class="icon-button" id="adminClose" type="button" aria-label="Fermer">×</button>
       </div>
-      <form id="loginForm">
-        <div class="form-grid">
-          <div class="form-field form-field-full"><label for="adminIdentity">Email ou téléphone administrateur</label><input id="adminIdentity" name="identity" autocomplete="username" required></div>
-          <div class="form-field form-field-full"><label for="adminPassword">Mot de passe</label><input id="adminPassword" name="password" type="password" autocomplete="current-password" required></div>
-        </div>
-        <p class="form-note">Un seul identifiant est autorisé. Il n’existe pas de création libre de comptes administrateur.</p>
-        <div class="form-actions"><button class="button" type="submit">Se connecter</button></div>
-      </form>
-
       <div id="adminDashboard" hidden>
         <form id="profileForm">
           <input id="profileId" type="hidden">
@@ -262,9 +342,11 @@
           </div>
         </form>
         <div class="admin-list" id="adminList" aria-label="Gestion des profils"></div>
+        <h3 style="margin:22px 0 0">Comptes inscrits</h3>
+        <div class="admin-list" id="adminUsers" aria-label="Gestion des comptes"></div>
         <div class="form-actions"><button class="button button-light button-small" id="adminLogout" type="button">Se déconnecter</button></div>
       </div>
-      <p class="admin-warning">Mode démo côté navigateur : pour un déploiement réel, configurez l’identifiant ci-dessous et protégez l’administration avec un serveur. Un fichier HTML public ne peut pas garantir la confidentialité des identifiants ni des données.</p>
+      <p class="admin-warning">Les privilèges de démonstration sont contrôlés côté navigateur uniquement. Un déploiement réel doit déplacer l’authentification, les rôles et les données vers un serveur sécurisé.</p>
     </div>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -275,13 +357,16 @@
     const ADMIN = { identity: "admin@janx.ci", password: "JanxDemo2026!" };
     const STORAGE_KEY = "janx-profiles-v1";
     const SESSION_KEY = "janx-admin-session";
+    const USERS_KEY = "janx-users-v1";
+    const USER_SESSION_KEY = "janx-user-session";
+    const MESSAGES_KEY = "janx-messages-v1";
     const seedProfiles = [
-      { id: "worker-ama", name: "Ama Kouassi", role: "Aide ménagère", experience: 6, availability: "Disponible", location: "Cocody, Abidjan", phone: "+225 07 12 34 56 78", bio: "Sérieuse et organisée, j’accompagne les familles pour l’entretien de la maison et le repassage. Je travaille avec soin et je m’adapte aux habitudes de chaque foyer.", audio: "" },
-      { id: "worker-marie", name: "Marie N’Guessan", role: "Garde d’enfants", experience: 8, availability: "Sous 2 semaines", location: "Marcory, Abidjan", phone: "+225 05 23 45 67 89", bio: "J’aime accompagner les enfants dans leurs découvertes et leurs routines. J’ai de l’expérience avec les tout-petits et je veille toujours à leur sécurité et à leur bien-être.", audio: "" },
-      { id: "worker-fatou", name: "Fatou Diop", role: "Cuisinière à domicile", experience: 5, availability: "Disponible", location: "Plateau, Abidjan", phone: "+225 01 34 56 78 90", bio: "Je prépare des repas familiaux et des plats du quotidien, avec une attention particulière à la propreté et aux préférences de chacun. Je peux aussi aider pour les courses.", audio: "" },
-      { id: "worker-awa", name: "Awa Traoré", role: "Aide à domicile", experience: 4, availability: "Disponible", location: "Yopougon, Abidjan", phone: "+225 07 45 67 89 01", bio: "Patiente et attentionnée, j’aide au quotidien pour les tâches de la maison et l’accompagnement des personnes âgées. Le respect et l’écoute sont essentiels dans mon travail.", audio: "" },
-      { id: "worker-grace", name: "Grâce Yao", role: "Ménage & repassage", experience: 3, availability: "Indisponible", location: "Angré, Abidjan", phone: "+225 05 56 78 90 12", bio: "Je suis méticuleuse et ponctuelle. Je prends soin des espaces de vie et du linge, et je suis à l’aise avec les consignes particulières des familles.", audio: "" },
-      { id: "worker-aminata", name: "Aminata Koné", role: "Garde d’enfants", experience: 7, availability: "Disponible", location: "Bingerville, Abidjan", phone: "+225 01 67 89 01 23", bio: "Je propose un accompagnement doux et fiable pour les enfants, des jeux aux routines du soir. Je communique avec les parents pour que chacun soit rassuré.", audio: "" }
+      { id: "worker-ama", name: "Ama Kouassi", role: "Aide ménagère", experience: 6, availability: "Disponible", location: "Cocody, Abidjan", phone: "+225 07 12 34 56 78", bio: "Sérieuse et organisée, j’accompagne les familles pour l’entretien de la maison et le repassage. Je travaille avec soin et je m’adapte aux habitudes de chaque foyer.", audio: "", skills: "Ménage, repassage", verified: true },
+      { id: "worker-marie", name: "Marie N’Guessan", role: "Garde d’enfants", experience: 8, availability: "Sous 2 semaines", location: "Marcory, Abidjan", phone: "+225 05 23 45 67 89", bio: "J’aime accompagner les enfants dans leurs découvertes et leurs routines. J’ai de l’expérience avec les tout-petits et je veille toujours à leur sécurité et à leur bien-être.", audio: "", skills: "Garde d’enfants", verified: true },
+      { id: "worker-fatou", name: "Fatou Diop", role: "Cuisinière à domicile", experience: 5, availability: "Disponible", location: "Plateau, Abidjan", phone: "+225 01 34 56 78 90", bio: "Je prépare des repas familiaux et des plats du quotidien, avec une attention particulière à la propreté et aux préférences de chacun. Je peux aussi aider pour les courses.", audio: "", skills: "Cuisine, courses", verified: true },
+      { id: "worker-awa", name: "Awa Traoré", role: "Aide ménagère", experience: 4, availability: "Disponible", location: "Sacré-Cœur, Dakar", phone: "+221 77 45 67 89", bio: "Patiente et attentionnée, j’aide au quotidien pour les tâches de la maison. Le respect et l’écoute sont essentiels dans mon travail.", audio: "", skills: "Ménage, cuisine", verified: true },
+      { id: "worker-grace", name: "Grâce Yao", role: "Ménage & repassage", experience: 3, availability: "Indisponible", location: "Angré, Abidjan", phone: "+225 05 56 78 90 12", bio: "Je suis méticuleuse et ponctuelle. Je prends soin des espaces de vie et du linge, et je suis à l’aise avec les consignes particulières des familles.", audio: "", skills: "Ménage, repassage", verified: true },
+      { id: "worker-aminata", name: "Aminata Koné", role: "Garde d’enfants", experience: 7, availability: "Disponible", location: "Bingerville, Abidjan", phone: "+225 01 67 89 01 23", bio: "Je propose un accompagnement doux et fiable pour les enfants, des jeux aux routines du soir. Je communique avec les parents pour que chacun soit rassuré.", audio: "", skills: "Garde d’enfants", verified: true }
     ];
 
     const byId = (id) => document.getElementById(id);
@@ -292,6 +377,12 @@
     let recordingChunks = [];
     let pendingAudio = "";
     let activeSpeech = null;
+    let authMode = "login";
+    let currentUser = loadCurrentUser();
+    let candidatePhoto = "";
+    let candidateAudio = "";
+    let candidateRecorder = null;
+    let candidateStream = null;
 
     function showToast(message) {
       const toast = byId("toast");
@@ -312,11 +403,80 @@
         if (!Array.isArray(parsed) || parsed.some((profile) => !profile || typeof profile.id !== "string" || typeof profile.name !== "string")) {
           throw new Error("Les profils enregistrés ne sont pas valides.");
         }
-        return parsed;
+        return parsed.map((profile) => ({ verified: true, ...profile }));
       } catch (error) {
         console.error("Chargement des profils JANX impossible :", error);
         showToast("Les profils enregistrés n’ont pas pu être chargés. Vérifiez le stockage du navigateur.");
         return seedProfiles.map((profile) => ({ ...profile }));
+      }
+    }
+
+    function loadCurrentUser() {
+      try {
+        const stored = sessionStorage.getItem(USER_SESSION_KEY);
+        return stored ? JSON.parse(stored) : null;
+      } catch (error) {
+        console.error("Chargement de la session JANX impossible :", error);
+        return null;
+      }
+    }
+
+    function loadUsers() {
+      try {
+        const stored = localStorage.getItem(USERS_KEY);
+        if (!stored) return [];
+        const parsed = JSON.parse(stored);
+        if (!Array.isArray(parsed)) throw new Error("La liste des comptes est invalide.");
+        return parsed;
+      } catch (error) {
+        console.error("Chargement des comptes JANX impossible :", error);
+        showToast("Les comptes n’ont pas pu être chargés depuis ce navigateur.");
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      try {
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        return true;
+      } catch (error) {
+        console.error("Enregistrement des comptes JANX impossible :", error);
+        showToast("Création du compte impossible : le stockage du navigateur est indisponible.");
+        return false;
+      }
+    }
+
+    function loadMessages() {
+      try {
+        const messages = JSON.parse(localStorage.getItem(MESSAGES_KEY) || "[]");
+        return Array.isArray(messages) ? messages : [];
+      } catch (error) {
+        console.error("Chargement des messages JANX impossible :", error);
+        showToast("Les messages ne peuvent pas être chargés.");
+        return [];
+      }
+    }
+
+    function saveMessages(messages) {
+      try {
+        localStorage.setItem(MESSAGES_KEY, JSON.stringify(messages));
+        return true;
+      } catch (error) {
+        console.error("Enregistrement des messages JANX impossible :", error);
+        showToast("Envoi impossible : le stockage du navigateur est indisponible.");
+        return false;
+      }
+    }
+
+    function saveSession(user) {
+      try {
+        sessionStorage.setItem(USER_SESSION_KEY, JSON.stringify(user));
+        currentUser = user;
+        return true;
+      } catch (error) {
+        console.error("Ouverture de session JANX impossible :", error);
+        showToast("Impossible d’ouvrir la session dans ce navigateur.");
+        return false;
       }
     }
 
@@ -352,8 +512,8 @@
       const query = byId("profileQuery").value.trim().toLocaleLowerCase("fr");
       const availability = byId("availabilityFilter").value;
       const visible = profiles.filter((profile) => {
-        const searchable = `${profile.name} ${profile.role} ${profile.location} ${profile.bio}`.toLocaleLowerCase("fr");
-        return searchable.includes(query) && (!availability || profile.availability === availability);
+        const searchable = `${profile.name} ${profile.role} ${profile.location} ${profile.bio} ${profile.skills || ""}`.toLocaleLowerCase("fr");
+        return profile.verified !== false && searchable.includes(query) && (!availability || profile.availability === availability);
       });
       byId("resultsCount").textContent = `${visible.length} profil${visible.length === 1 ? "" : "s"} trouvé${visible.length === 1 ? "" : "s"}`;
       const list = byId("profilesList");
@@ -364,11 +524,12 @@
       list.innerHTML = visible.map((profile) => `
         <article class="card">
           <div class="person">
-            <div class="avatar" aria-hidden="true">${escapeHtml(initials(profile.name))}</div>
-            <div><h3>${escapeHtml(profile.name)}</h3><p>${escapeHtml(profile.role)} · ${escapeHtml(profile.location)}</p></div>
+            ${profile.photo ? `<img class="avatar" style="object-fit:cover" src="${escapeHtml(profile.photo)}" alt="">` : `<div class="avatar" aria-hidden="true">${escapeHtml(initials(profile.name))}</div>`}
+            <div><h3>${escapeHtml(profile.name)} ${profile.verified ? '<span aria-label="Profil vérifié">✓</span>' : ""}</h3><p>${escapeHtml(profile.role)} · ${escapeHtml(profile.location)}</p></div>
           </div>
           <div class="badges">
             <span class="badge">${escapeHtml(profile.experience)} an${Number(profile.experience) === 1 ? "" : "s"} d’expérience</span>
+            ${profile.skills ? `<span class="badge">${escapeHtml(profile.skills)}</span>` : ""}
             <span class="badge ${profile.availability === "Disponible" ? "badge-available" : ""}">${escapeHtml(profile.availability)}</span>
           </div>
           <p class="bio">${escapeHtml(profile.bio)}</p>
@@ -378,8 +539,9 @@
           <div class="contact">
             <span class="contact-number" data-phone="${escapeHtml(profile.phone)}">${escapeHtml(maskedPhone(profile.phone))}</span>
             <div class="contact-actions">
-              <a class="button button-light button-small" href="mailto:bonjour@janx.ci?subject=${encodeURIComponent(`Demande de contact JANX - ${profile.name}`)}&amp;body=${encodeURIComponent(`Bonjour JANX,\n\nJe souhaite être mis(e) en contact avec ${profile.name}, ${profile.role}, à ${profile.location}.\n\nMerci.`)}">Demander le contact</a>
-              <button class="button button-light button-small" type="button" data-action="reveal" data-id="${escapeHtml(profile.id)}">Voir le numéro</button>
+              <button class="button button-light button-small" type="button" data-action="message" data-id="${escapeHtml(profile.id)}">Envoyer un message</button>
+              <button class="button button-light button-small" type="button" data-action="contact" data-id="${escapeHtml(profile.id)}">Demander le contact</button>
+              ${currentUser && currentUser.role === "client" ? `<button class="button button-light button-small" type="button" data-action="reveal" data-id="${escapeHtml(profile.id)}">Voir le numéro</button>` : ""}
             </div>
           </div>
         </article>`).join("");
@@ -388,12 +550,19 @@
     function renderAdminList() {
       byId("adminList").innerHTML = profiles.length ? profiles.map((profile) => `
         <div class="admin-row">
-          <div><strong>${escapeHtml(profile.name)}</strong><p>${escapeHtml(profile.role)} · ${escapeHtml(profile.location)}</p></div>
+          <div><strong>${escapeHtml(profile.name)}</strong><p>${escapeHtml(profile.role)} · ${escapeHtml(profile.location)} · ${profile.verified ? "Vérifié" : "En attente"}</p></div>
           <div class="admin-row-actions">
             <button class="button button-light button-small" type="button" data-action="edit" data-id="${escapeHtml(profile.id)}">Modifier</button>
+            <button class="button button-light button-small" type="button" data-action="verify" data-id="${escapeHtml(profile.id)}">${profile.verified ? "Retirer la vérification" : "Valider"}</button>
             <button class="button button-light button-small danger" type="button" data-action="delete" data-id="${escapeHtml(profile.id)}">Supprimer</button>
           </div>
         </div>`).join("") : '<p class="form-note">Aucun profil pour le moment.</p>';
+      const users = loadUsers();
+      byId("adminUsers").innerHTML = users.length ? users.map((user) => `
+        <div class="admin-row">
+          <div><strong>${escapeHtml(user.name)}</strong><p>${escapeHtml(user.role === "candidate" ? "Candidate" : "Client")} · ${escapeHtml(user.phone)}</p></div>
+          <div class="admin-row-actions"><button class="button button-light button-small danger" type="button" data-action="remove-user" data-id="${escapeHtml(user.id)}">Supprimer le compte</button></div>
+        </div>`).join("") : '<p class="form-note">Aucun compte inscrit.</p>';
     }
 
     function resetProfileForm() {
@@ -424,11 +593,109 @@
     }
 
     function renderAdmin() {
-      const isLoggedIn = sessionStorage.getItem(SESSION_KEY) === "true";
-      byId("loginForm").hidden = isLoggedIn;
-      byId("adminDashboard").hidden = !isLoggedIn;
-      byId("adminSubtitle").textContent = isLoggedIn ? "Gérez les profils publiés sur JANX." : "Accès réservé à l’administrateur JANX.";
-      if (isLoggedIn) renderAdminList();
+      const isAdmin = currentUser && currentUser.role === "admin";
+      byId("adminOpen").hidden = !isAdmin;
+      byId("adminDashboard").hidden = !isAdmin;
+      byId("adminSubtitle").textContent = "Gérez les profils publiés sur JANX.";
+      if (isAdmin) renderAdminList();
+    }
+
+    function renderMessages() {
+      const messages = loadMessages();
+      const ownProfile = profiles.find((profile) => profile.ownerId === (currentUser && currentUser.id));
+      const received = currentUser ? messages.filter((message) => message.recipientId === currentUser.id || (ownProfile && message.profileId === ownProfile.id)) : [];
+      const sent = currentUser ? messages.filter((message) => message.senderId === currentUser.id || message.recipientId === currentUser.id) : [];
+      const formatMessage = (message) => `<article class="message-item"><strong>${escapeHtml(message.type === "contact" ? "Demande de contact" : "Message")} · ${escapeHtml(message.profileName)}</strong><p>${escapeHtml(message.senderName)}${message.senderPhone ? ` · ${escapeHtml(message.senderPhone)}` : ""}<br>${escapeHtml(message.text)}</p>${currentUser && currentUser.role === "candidate" && message.senderId !== currentUser.id ? `<button class="button button-light button-small" type="button" data-action="reply" data-id="${escapeHtml(message.id)}">Répondre</button>` : ""}</article>`;
+      byId("candidateMessageList").innerHTML = received.length ? received.map(formatMessage).join("") : '<p class="form-note">Aucun message pour le moment.</p>';
+      byId("clientMessageList").innerHTML = sent.length ? sent.map(formatMessage).join("") : '<p class="form-note">Vos messages et demandes de contact apparaîtront ici.</p>';
+    }
+
+    function renderSession() {
+      const loggedIn = Boolean(currentUser);
+      byId("authOpen").textContent = loggedIn ? `Bonjour ${currentUser.name || "!"}` : "Connexion";
+      byId("logoutButton").hidden = !loggedIn;
+      byId("candidateDashboard").hidden = !loggedIn || currentUser.role !== "candidate";
+      byId("clientDashboard").hidden = !loggedIn || currentUser.role !== "client";
+      if (loggedIn && currentUser.role === "candidate") {
+        const profile = profiles.find((item) => item.ownerId === currentUser.id);
+        if (profile) {
+          byId("candidateName").value = profile.name;
+          byId("candidatePhone").value = currentUser.phone || profile.phone;
+          byId("candidateLocation").value = profile.location;
+          byId("candidateSkills").value = profile.skills || profile.role;
+          byId("candidateAvailability").value = profile.availability;
+          byId("candidateExperience").value = profile.experience;
+          byId("candidateBio").value = profile.bio;
+          candidatePhoto = profile.photo || "";
+          candidateAudio = profile.audio || "";
+          if (candidatePhoto) byId("photoPreview").src = candidatePhoto;
+          byId("photoPreview").hidden = !candidatePhoto;
+          if (candidateAudio) {
+            byId("candidateAudioPreview").src = candidateAudio;
+            byId("candidateAudioPreview").hidden = false;
+            byId("candidateAudioPlay").disabled = false;
+          } else {
+            byId("candidateAudioPreview").removeAttribute("src");
+            byId("candidateAudioPreview").hidden = true;
+            byId("candidateAudioPlay").disabled = true;
+          }
+        } else {
+          candidatePhoto = "";
+          candidateAudio = "";
+          byId("photoPreview").hidden = true;
+          byId("candidateAudioPreview").hidden = true;
+          byId("candidateAudioPlay").disabled = true;
+          byId("candidateName").value = currentUser.name || "";
+          byId("candidatePhone").value = currentUser.phone || "";
+        }
+      }
+      renderMessages();
+      renderAdmin();
+    }
+
+    function openAuth(mode = "login") {
+      authMode = mode;
+      byId("authOverlay").hidden = false;
+      byId("authTitle").textContent = mode === "signup" ? "Créer mon compte" : "Connexion / Inscription";
+      byId("authSubmit").textContent = mode === "signup" ? "Créer mon compte" : "Se connecter";
+      byId("authNameField").hidden = mode !== "signup";
+      byId("authRoleField").hidden = mode !== "signup";
+      byId("authModeToggle").textContent = mode === "signup" ? "J’ai déjà un compte" : "Créer un compte";
+      byId("authHint").firstChild.textContent = mode === "signup" ? "Déjà inscrit·e ? " : "Pas encore de compte ? ";
+      byId("authPhone").focus();
+    }
+
+    function hideAuth() {
+      byId("authOverlay").hidden = true;
+      byId("authForm").reset();
+    }
+
+    function openMessage(profile, type) {
+      if (!currentUser || currentUser.role !== "client") {
+        showToast("Connectez-vous avec un compte Client pour contacter une candidate.");
+        openAuth();
+        return;
+      }
+      byId("messageProfileId").value = profile.id;
+      byId("messageSubtitle").textContent = `${profile.name} · ${profile.location}`;
+      byId("messageText").value = type === "contact" ? "Bonjour, je souhaiterais être mis(e) en contact avec vous." : "";
+      byId("messageForm").dataset.type = type;
+      byId("messageForm").dataset.recipientId = profile.ownerId || "";
+      byId("messageOverlay").hidden = false;
+      byId("messageText").focus();
+    }
+
+    function loadFileAsDataUrl(file, onLoad) {
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        if (typeof reader.result !== "string") {
+          showToast("Le fichier sélectionné n’a pas pu être lu.");
+          return;
+        }
+        onLoad(reader.result);
+      });
+      reader.addEventListener("error", () => showToast("Le fichier sélectionné n’a pas pu être importé."));
+      reader.readAsDataURL(file);
     }
 
     function hideAdmin() {
@@ -453,15 +720,89 @@
 
     byId("year").textContent = new Date().getFullYear();
     renderProfiles();
-    renderAdmin();
+    renderSession();
 
     byId("profileQuery").addEventListener("input", renderProfiles);
     byId("availabilityFilter").addEventListener("change", renderProfiles);
-    byId("heroSearch").addEventListener("submit", (event) => {
+    byId("workOpen").addEventListener("click", () => {
+      if (currentUser && currentUser.role === "candidate") byId("candidateDashboard").scrollIntoView({ behavior: "smooth" });
+      else openAuth("signup");
+    });
+    byId("authOpen").addEventListener("click", () => {
+      if (!currentUser) openAuth();
+      else if (currentUser.role === "admin") byId("adminOpen").click();
+      else byId(currentUser.role === "candidate" ? "candidateDashboard" : "clientDashboard").scrollIntoView({ behavior: "smooth" });
+    });
+    byId("authClose").addEventListener("click", hideAuth);
+    byId("authOverlay").addEventListener("click", (event) => { if (event.target === byId("authOverlay")) hideAuth(); });
+    byId("authModeToggle").addEventListener("click", () => openAuth(authMode === "login" ? "signup" : "login"));
+    byId("authForm").addEventListener("submit", (event) => {
       event.preventDefault();
-      byId("profileQuery").value = byId("heroQuery").value;
-      renderProfiles();
-      byId("profiles").scrollIntoView({ behavior: "smooth" });
+      const identity = byId("authPhone").value.trim();
+      const password = byId("authPassword").value;
+      if (identity.toLocaleLowerCase("fr") === ADMIN.identity.toLocaleLowerCase("fr") && password === ADMIN.password) {
+        if (!saveSession({ id: "janx-admin", name: "Admin", role: "admin" })) return;
+        sessionStorage.setItem(SESSION_KEY, "true");
+        hideAuth();
+        renderSession();
+        showToast("Connexion administrateur réussie.");
+        byId("adminOpen").focus();
+        return;
+      }
+      if (authMode === "signup") {
+        if (identity.replace(/\D/g, "").length < 7) {
+          showToast("Saisissez un numéro de téléphone valide.");
+          return;
+        }
+        const users = loadUsers();
+        const normalizedPhone = identity.replace(/\s+/g, "");
+        if (users.some((user) => String(user.phone).replace(/\s+/g, "") === normalizedPhone)) {
+          showToast("Un compte existe déjà avec ce numéro.");
+          return;
+        }
+        const user = {
+          id: `user-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`,
+          phone: identity,
+          password,
+          name: byId("authName").value.trim(),
+          role: byId("authRole").value
+        };
+        if (!user.name || !saveUsers([...users, user]) || !saveSession({ id: user.id, name: user.name, phone: user.phone, role: user.role })) return;
+        hideAuth();
+        renderSession();
+        showToast(user.role === "candidate" ? "Compte créé. Complétez votre profil pour le soumettre." : "Compte client créé.");
+        if (user.role === "candidate") byId("candidateDashboard").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const user = loadUsers().find((item) => item.phone === identity && item.password === password);
+      if (!user) {
+        showToast("Identifiant ou mot de passe incorrect.");
+        return;
+      }
+      if (!saveSession({ id: user.id, name: user.name, phone: user.phone, role: user.role })) return;
+      hideAuth();
+      renderSession();
+      showToast("Connexion réussie.");
+    });
+    byId("logoutButton").addEventListener("click", () => {
+      sessionStorage.removeItem(USER_SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      renderSession();
+      showToast("Vous êtes déconnecté·e.");
+    });
+    byId("messagesNav").addEventListener("click", (event) => {
+      event.preventDefault();
+      if (!currentUser) {
+        openAuth();
+        return;
+      }
+      if (currentUser.role === "admin") {
+        byId("adminOpen").click();
+        return;
+      }
+      const dashboard = currentUser.role === "candidate" ? byId("candidateMessages") : byId("clientDashboard");
+      dashboard.scrollIntoView({ behavior: "smooth" });
     });
 
     byId("profilesList").addEventListener("click", (event) => {
@@ -470,6 +811,11 @@
       const profile = profiles.find((item) => item.id === button.dataset.id);
       if (!profile) return;
       if (button.dataset.action === "reveal") {
+        if (!currentUser || currentUser.role !== "client") {
+          showToast("Connectez-vous avec un compte Client pour voir les numéros.");
+          openAuth();
+          return;
+        }
         const number = button.parentElement.querySelector(".contact-number");
         number.textContent = profile.phone;
         button.textContent = "Numéro révélé";
@@ -477,14 +823,15 @@
         button.setAttribute("aria-label", `Numéro révélé pour ${profile.name}`);
       } else if (button.dataset.action === "speak") {
         speakProfile(profile);
+      } else if (button.dataset.action === "message" || button.dataset.action === "contact") {
+        openMessage(profile, button.dataset.action);
       }
     });
 
     byId("adminOpen").addEventListener("click", () => {
       renderAdmin();
       byId("adminOverlay").hidden = false;
-      if (sessionStorage.getItem(SESSION_KEY) === "true") byId("workerName").focus();
-      else byId("adminIdentity").focus();
+      byId("workerName").focus();
     });
     byId("adminClose").addEventListener("click", hideAdmin);
     byId("adminOverlay").addEventListener("click", (event) => {
@@ -494,19 +841,182 @@
       if (event.key === "Escape" && !byId("adminOverlay").hidden) hideAdmin();
     });
 
-    byId("loginForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const identity = byId("adminIdentity").value.trim().toLocaleLowerCase("fr");
-      const password = byId("adminPassword").value;
-      if (identity !== ADMIN.identity.toLocaleLowerCase("fr") || password !== ADMIN.password) {
-        showToast("Identifiant ou mot de passe incorrect.");
+    byId("messageClose").addEventListener("click", () => { byId("messageOverlay").hidden = true; });
+    byId("messageOverlay").addEventListener("click", (event) => { if (event.target === byId("messageOverlay")) byId("messageOverlay").hidden = true; });
+    byId("candidateMessageList").addEventListener("click", (event) => {
+      const button = event.target.closest('button[data-action="reply"]');
+      if (!button || !currentUser || currentUser.role !== "candidate") return;
+      const message = loadMessages().find((item) => item.id === button.dataset.id);
+      const profile = profiles.find((item) => item.id === (message && message.profileId) && item.ownerId === currentUser.id);
+      if (!message || !profile) {
+        showToast("Ce message n’est plus disponible.");
         return;
       }
-      sessionStorage.setItem(SESSION_KEY, "true");
-      byId("adminPassword").value = "";
-      renderAdmin();
-      byId("workerName").focus();
-      showToast("Connexion administrateur réussie.");
+      byId("messageProfileId").value = profile.id;
+      byId("messageSubtitle").textContent = `Répondre à ${message.senderName} · ${profile.name}`;
+      byId("messageText").value = "";
+      byId("messageForm").dataset.type = "message";
+      byId("messageForm").dataset.recipientId = message.senderId;
+      byId("messageOverlay").hidden = false;
+      byId("messageText").focus();
+    });
+    byId("messageForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const profile = profiles.find((item) => item.id === byId("messageProfileId").value);
+      if (!profile || !currentUser || !["client", "candidate"].includes(currentUser.role) ||
+        (currentUser.role === "candidate" && profile.ownerId !== currentUser.id)) {
+        showToast("Connectez-vous avec le compte approprié pour envoyer un message.");
+        return;
+      }
+      const message = {
+        id: `message-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`,
+        profileId: profile.id,
+        profileName: profile.name,
+        recipientId: currentUser.role === "candidate" ? byId("messageForm").dataset.recipientId : (profile.ownerId || ""),
+        senderId: currentUser.id,
+        senderName: currentUser.name,
+        senderPhone: currentUser.phone,
+        type: byId("messageForm").dataset.type,
+        text: byId("messageText").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if (!saveMessages([...loadMessages(), message])) return;
+      byId("messageOverlay").hidden = true;
+      byId("messageForm").reset();
+      renderMessages();
+      showToast("Votre demande a été enregistrée.");
+    });
+
+    byId("candidatePhoto").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Choisissez un fichier image valide.");
+        event.target.value = "";
+        return;
+      }
+      loadFileAsDataUrl(file, (dataUrl) => {
+        candidatePhoto = dataUrl;
+        byId("photoPreview").src = dataUrl;
+        byId("photoPreview").hidden = false;
+      });
+    });
+    byId("candidateAudioFile").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("audio/")) {
+        showToast("Choisissez un fichier audio valide.");
+        event.target.value = "";
+        return;
+      }
+      loadFileAsDataUrl(file, (dataUrl) => {
+        candidateAudio = dataUrl;
+        byId("candidateAudioPreview").src = dataUrl;
+        byId("candidateAudioPreview").hidden = false;
+        byId("candidateAudioPlay").disabled = false;
+        byId("candidateRecordingStatus").textContent = "Présentation vocale importée.";
+      });
+    });
+    byId("candidateAudioPlay").addEventListener("click", () => {
+      if (candidateAudio) {
+        byId("candidateAudioPreview").src = candidateAudio;
+        byId("candidateAudioPreview").hidden = false;
+        byId("candidateAudioPreview").play().catch((error) => {
+          console.error("Lecture de la bio vocale impossible :", error);
+          showToast("La bio vocale ne peut pas être lue.");
+        });
+      }
+    });
+    byId("candidateRecordStart").addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        showToast("L’enregistrement audio n’est pas pris en charge par ce navigateur.");
+        return;
+      }
+      try {
+        candidateStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        candidateRecorder = new MediaRecorder(candidateStream);
+        candidateRecorder.addEventListener("dataavailable", (event) => { if (event.data.size) chunks.push(event.data); });
+        candidateRecorder.addEventListener("stop", () => {
+          const blob = new Blob(chunks, { type: candidateRecorder.mimeType || "audio/webm" });
+          loadFileAsDataUrl(blob, (dataUrl) => {
+            candidateAudio = dataUrl;
+            byId("candidateAudioPreview").src = dataUrl;
+            byId("candidateAudioPreview").hidden = false;
+            byId("candidateAudioPlay").disabled = false;
+            byId("candidateRecordingStatus").textContent = "Bio vocale prête à être enregistrée.";
+          });
+          candidateStream.getTracks().forEach((track) => track.stop());
+          candidateStream = null;
+          byId("candidateRecordStart").disabled = false;
+          byId("candidateRecordStop").disabled = true;
+        });
+        candidateRecorder.addEventListener("error", () => {
+          if (candidateStream) candidateStream.getTracks().forEach((track) => track.stop());
+          candidateStream = null;
+          byId("candidateRecordStart").disabled = false;
+          byId("candidateRecordStop").disabled = true;
+          showToast("Une erreur est survenue pendant l’enregistrement.");
+        });
+        candidateRecorder.start();
+        byId("candidateRecordStart").disabled = true;
+        byId("candidateRecordStop").disabled = false;
+        byId("candidateRecordingStatus").textContent = "Enregistrement en cours…";
+      } catch (error) {
+        console.error("Accès au micro refusé ou indisponible :", error);
+        if (candidateStream) candidateStream.getTracks().forEach((track) => track.stop());
+        candidateStream = null;
+        byId("candidateRecordStart").disabled = false;
+        byId("candidateRecordStop").disabled = true;
+        showToast("Accès au micro refusé ou indisponible. Autorisez le micro et réessayez.");
+      }
+    });
+    byId("candidateRecordStop").addEventListener("click", () => {
+      if (candidateRecorder && candidateRecorder.state === "recording") candidateRecorder.stop();
+    });
+    byId("candidateForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!currentUser || currentUser.role !== "candidate") {
+        showToast("Connectez-vous avec un compte Candidate pour modifier votre profil.");
+        return;
+      }
+      const existing = profiles.find((item) => item.ownerId === currentUser.id);
+      const phone = byId("candidatePhone").value.trim();
+      if (phone.replace(/\D/g, "").length < 7) {
+        showToast("Saisissez un numéro de téléphone valide.");
+        return;
+      }
+      const users = loadUsers();
+      if (users.some((user) => user.id !== currentUser.id && String(user.phone).replace(/\s+/g, "") === phone.replace(/\s+/g, ""))) {
+        showToast("Un autre compte utilise déjà ce numéro.");
+        return;
+      }
+      const updatedUsers = users.map((user) => user.id === currentUser.id ? { ...user, phone } : user);
+      if (!saveUsers(updatedUsers)) return;
+      const profile = {
+        ...(existing || {}),
+        id: existing ? existing.id : `worker-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`,
+        ownerId: currentUser.id,
+        name: byId("candidateName").value.trim(),
+        role: byId("candidateSkills").value.trim(),
+        skills: byId("candidateSkills").value.trim(),
+        experience: Number(byId("candidateExperience").value),
+        availability: byId("candidateAvailability").value,
+        location: byId("candidateLocation").value.trim(),
+        phone,
+        bio: byId("candidateBio").value.trim(),
+        photo: candidatePhoto,
+        audio: candidateAudio,
+        verified: false
+      };
+      const next = existing ? profiles.map((item) => item.id === existing.id ? profile : item) : [...profiles, profile];
+      if (!saveProfiles(next)) return;
+      currentUser = { ...currentUser, name: profile.name, phone };
+      if (!saveSession(currentUser)) return;
+      renderProfiles();
+      renderAdminList();
+      renderMessages();
+      showToast(existing ? "Profil mis à jour. Il sera vérifié avant publication." : "Profil envoyé à l’administrateur pour vérification.");
     });
 
     byId("profileForm").addEventListener("submit", (event) => {
@@ -526,7 +1036,11 @@
         location: byId("workerLocation").value.trim(),
         phone: byId("workerPhone").value.trim(),
         bio: byId("workerBio").value.trim(),
-        audio: pendingAudio || (existing ? existing.audio : "")
+        audio: pendingAudio || (existing ? existing.audio : ""),
+        skills: existing ? existing.skills || "" : "",
+        photo: existing ? existing.photo || "" : "",
+        ownerId: existing ? existing.ownerId : "",
+        verified: existing ? existing.verified !== false : true
       };
       if (existing) {
         const nextProfiles = profiles.map((item) => item.id === id ? profile : item);
@@ -547,6 +1061,14 @@
       const profile = profiles.find((item) => item.id === button.dataset.id);
       if (!profile) return;
       if (button.dataset.action === "edit") editProfile(profile);
+      if (button.dataset.action === "verify") {
+        const nextProfiles = profiles.map((item) => item.id === profile.id ? { ...item, verified: !item.verified } : item);
+        if (saveProfiles(nextProfiles)) {
+          renderProfiles();
+          renderAdminList();
+          showToast(profile.verified ? "Vérification retirée." : "Profil validé et publié.");
+        }
+      }
       if (button.dataset.action === "delete" && window.confirm(`Supprimer le profil de ${profile.name} ?`)) {
         const nextProfiles = profiles.filter((item) => item.id !== profile.id);
         if (saveProfiles(nextProfiles)) {
@@ -555,6 +1077,22 @@
           resetProfileForm();
           showToast("Profil supprimé.");
         }
+      }
+    });
+    byId("adminUsers").addEventListener("click", (event) => {
+      const button = event.target.closest('button[data-action="remove-user"]');
+      if (!button || !currentUser || currentUser.role !== "admin") return;
+      const user = loadUsers().find((item) => item.id === button.dataset.id);
+      if (!user || !window.confirm(`Supprimer le compte de ${user.name} ?`)) return;
+      const relatedProfiles = profiles.filter((profile) => profile.ownerId === user.id);
+      if (relatedProfiles.length && !saveProfiles(profiles.filter((profile) => profile.ownerId !== user.id))) return;
+      const users = loadUsers().filter((item) => item.id !== user.id);
+      if (!saveUsers(users)) return;
+      const messages = loadMessages().filter((message) => message.senderId !== user.id && !relatedProfiles.some((profile) => profile.id === message.profileId));
+      if (saveMessages(messages)) {
+        renderProfiles();
+        renderAdminList();
+        showToast("Compte supprimé.");
       }
     });
 
@@ -608,18 +1146,19 @@
 
     byId("adminLogout").addEventListener("click", () => {
       stopRecording();
+      sessionStorage.removeItem(USER_SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
       resetProfileForm();
-      renderAdmin();
-      byId("adminIdentity").value = "";
-      byId("adminPassword").value = "";
-      byId("adminIdentity").focus();
+      currentUser = null;
+      hideAdmin();
+      renderSession();
       showToast("Vous êtes déconnecté·e.");
     });
 
     window.addEventListener("beforeunload", () => {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       if (recordingStream) recordingStream.getTracks().forEach((track) => track.stop());
+      if (candidateStream) candidateStream.getTracks().forEach((track) => track.stop());
     });
   </script>
 </body>
