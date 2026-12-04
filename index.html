@@ -218,7 +218,7 @@
       </div>
       <div class="hero-visual">
         <img class="hero-photo" src="https://images.unsplash.com/photo-1589156191108-c762ff4b96ab?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Femme africaine professionnelle souriante portant un voile" fetchpriority="high">
-        <div class="verified-card">✓ Profil vérifié<span>Awa · Sacré-Cœur</span></div>
+        <div class="verified-card">✓ Profil vérifié<span>• Awa • Sacré-Cœur</span></div>
       </div>
     </div>
   </section>
@@ -282,7 +282,12 @@
   </main>
 
   <footer>
-    <div class="wrap footer-inner"><span>© <span id="year"></span> JANX · La confiance commence par une rencontre.</span><span>Une question ? <a href="mailto:bonjour@janx.ci">bonjour@janx.ci</a></span></div>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> JANX · La confiance commence par une rencontre.</span>
+      <span>À Dakar : des profils près de vous, de Sacré-Cœur à Yoff.</span>
+      <span><a href="#accueil">Accueil</a> · <a href="#profils">Annuaire</a> · <a href="mailto:bonjour@janx.ci">bonjour@janx.ci</a></span>
+      <span>Prototype local : vos données restent dans ce navigateur.</span>
+    </div>
   </footer>
 
   <section class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
@@ -290,13 +295,22 @@
       <div class="panel-head"><div><h2 id="authTitle">Connexion / Inscription</h2><p>Créez un compte JANX ou connectez-vous.</p></div><button class="icon-button" id="authClose" type="button" aria-label="Fermer">×</button></div>
       <form id="authForm">
         <div class="form-grid">
-          <div class="form-field form-field-full"><label for="authPhone">Téléphone ou identifiant administrateur</label><input id="authPhone" autocomplete="username" required placeholder="+221 77 000 00 00"></div>
+          <div class="form-field form-field-full"><label for="authPhone" id="authIdentityLabel">E-mail ou numéro de téléphone</label><input id="authPhone" autocomplete="username" required placeholder="E-mail ou +221 77 000 00 00"></div>
+          <div class="form-field form-field-full" id="authEmailField" hidden><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="email" maxlength="254"></div>
           <div class="form-field form-field-full"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6"></div>
-          <div class="form-field form-field-full" id="authRoleField"><label for="authRole">Je suis</label><select id="authRole"><option value="client">Client (Employeur)</option><option value="candidate">Candidate (Femme de ménage)</option></select></div>
           <div class="form-field form-field-full" id="authNameField" hidden><label for="authName">Nom complet</label><input id="authName" maxlength="80" autocomplete="name"></div>
+          <div class="form-field form-field-full" id="authRoleField" hidden><label for="authRole">Je suis</label><select id="authRole"><option value="client">Client (Employeur)</option><option value="candidate">Candidate (Femme de ménage)</option></select></div>
         </div>
         <p class="form-note" id="authHint">Pas encore de compte ? <button class="text-button" id="authModeToggle" type="button">Créer un compte</button></p>
+        <p class="form-note" id="forgotPasswordRow"><button class="text-button" id="forgotPasswordOpen" type="button">Mot de passe oublié ?</button></p>
         <div class="form-actions"><button class="button" id="authSubmit" type="submit">Se connecter</button></div>
+      </form>
+      <form id="recoveryForm" hidden>
+        <div class="form-field"><label for="recoveryIdentity">E-mail ou numéro de téléphone du compte</label><input id="recoveryIdentity" autocomplete="username" required placeholder="E-mail ou +221 77 000 00 00"></div>
+        <div class="form-field" style="margin-top:13px"><label for="recoveryPassword">Nouveau mot de passe</label><input id="recoveryPassword" type="password" autocomplete="new-password" required minlength="6"></div>
+        <div class="form-field" style="margin-top:13px"><label for="recoveryPasswordConfirm">Confirmer le nouveau mot de passe</label><input id="recoveryPasswordConfirm" type="password" autocomplete="new-password" required minlength="6"></div>
+        <p class="form-note">Prototype local : la réinitialisation est enregistrée dans ce navigateur. Un service sécurisé pourra remplacer ce flux lorsque le backend sera connecté.</p>
+        <div class="form-actions"><button class="button" type="submit">Réinitialiser le mot de passe</button><button class="button button-light" id="recoveryCancel" type="button">Retour à la connexion</button></div>
       </form>
       <p class="admin-warning">Prototype de démonstration : les comptes et les données sont stockés dans ce navigateur. Une authentification sûre et la protection des données nécessitent un serveur.</p>
     </div>
@@ -323,8 +337,8 @@
             <div class="form-field"><label for="workerRole">Métier / compétence</label><input id="workerRole" required maxlength="80" placeholder="Ex. Aide ménagère"></div>
             <div class="form-field"><label for="workerExperience">Expérience (années)</label><input id="workerExperience" type="number" min="0" max="60" required></div>
             <div class="form-field"><label for="workerAvailability">Disponibilité</label><select id="workerAvailability" required><option>Disponible</option><option>Sous 2 semaines</option><option>Indisponible</option></select></div>
-            <div class="form-field"><label for="workerLocation">Ville / quartier</label><input id="workerLocation" required maxlength="80" placeholder="Ex. Cocody, Abidjan"></div>
-            <div class="form-field"><label for="workerPhone">Téléphone (privé)</label><input id="workerPhone" type="tel" required maxlength="30" placeholder="+225 07 00 00 00 00"></div>
+            <div class="form-field"><label for="workerLocation">Ville / quartier</label><input id="workerLocation" required maxlength="80" placeholder="Ex. Ouakam, Dakar"></div>
+            <div class="form-field"><label for="workerPhone">Téléphone (privé)</label><input id="workerPhone" type="tel" required maxlength="30" placeholder="+221 77 000 00 00"></div>
             <div class="form-field form-field-full"><label for="workerBio">Présentation écrite</label><textarea id="workerBio" required maxlength="600" placeholder="Présentez son expérience, ses qualités et ses services…"></textarea></div>
             <div class="form-field form-field-full">
               <label>Présentation vocale</label>
@@ -361,12 +375,12 @@
     const USER_SESSION_KEY = "janx-user-session";
     const MESSAGES_KEY = "janx-messages-v1";
     const seedProfiles = [
-      { id: "worker-ama", name: "Ama Kouassi", role: "Aide ménagère", experience: 6, availability: "Disponible", location: "Cocody, Abidjan", phone: "+225 07 12 34 56 78", bio: "Sérieuse et organisée, j’accompagne les familles pour l’entretien de la maison et le repassage. Je travaille avec soin et je m’adapte aux habitudes de chaque foyer.", audio: "", skills: "Ménage, repassage", verified: true },
-      { id: "worker-marie", name: "Marie N’Guessan", role: "Garde d’enfants", experience: 8, availability: "Sous 2 semaines", location: "Marcory, Abidjan", phone: "+225 05 23 45 67 89", bio: "J’aime accompagner les enfants dans leurs découvertes et leurs routines. J’ai de l’expérience avec les tout-petits et je veille toujours à leur sécurité et à leur bien-être.", audio: "", skills: "Garde d’enfants", verified: true },
-      { id: "worker-fatou", name: "Fatou Diop", role: "Cuisinière à domicile", experience: 5, availability: "Disponible", location: "Plateau, Abidjan", phone: "+225 01 34 56 78 90", bio: "Je prépare des repas familiaux et des plats du quotidien, avec une attention particulière à la propreté et aux préférences de chacun. Je peux aussi aider pour les courses.", audio: "", skills: "Cuisine, courses", verified: true },
+      { id: "worker-ama", name: "Ama Kouassi", role: "Aide ménagère", experience: 6, availability: "Disponible", location: "Ouakam, Dakar", phone: "+221 77 12 34 56", bio: "Sérieuse et organisée, j’accompagne les familles pour l’entretien de la maison et le repassage. Je travaille avec soin et je m’adapte aux habitudes de chaque foyer.", audio: "", skills: "Ménage, repassage", verified: true },
+      { id: "worker-marie", name: "Marie N’Guessan", role: "Garde d’enfants", experience: 8, availability: "Sous 2 semaines", location: "Yoff, Dakar", phone: "+221 78 23 45 67", bio: "J’aime accompagner les enfants dans leurs découvertes et leurs routines. J’ai de l’expérience avec les tout-petits et je veille toujours à leur sécurité et à leur bien-être.", audio: "", skills: "Garde d’enfants", verified: true },
+      { id: "worker-fatou", name: "Fatou Diop", role: "Cuisinière à domicile", experience: 5, availability: "Disponible", location: "Grand Yoff, Dakar", phone: "+221 76 34 56 78", bio: "Je prépare des repas familiaux et des plats du quotidien, avec une attention particulière à la propreté et aux préférences de chacun. Je peux aussi aider pour les courses.", audio: "", skills: "Cuisine, courses", verified: true },
       { id: "worker-awa", name: "Awa Traoré", role: "Aide ménagère", experience: 4, availability: "Disponible", location: "Sacré-Cœur, Dakar", phone: "+221 77 45 67 89", bio: "Patiente et attentionnée, j’aide au quotidien pour les tâches de la maison. Le respect et l’écoute sont essentiels dans mon travail.", audio: "", skills: "Ménage, cuisine", verified: true },
-      { id: "worker-grace", name: "Grâce Yao", role: "Ménage & repassage", experience: 3, availability: "Indisponible", location: "Angré, Abidjan", phone: "+225 05 56 78 90 12", bio: "Je suis méticuleuse et ponctuelle. Je prends soin des espaces de vie et du linge, et je suis à l’aise avec les consignes particulières des familles.", audio: "", skills: "Ménage, repassage", verified: true },
-      { id: "worker-aminata", name: "Aminata Koné", role: "Garde d’enfants", experience: 7, availability: "Disponible", location: "Bingerville, Abidjan", phone: "+225 01 67 89 01 23", bio: "Je propose un accompagnement doux et fiable pour les enfants, des jeux aux routines du soir. Je communique avec les parents pour que chacun soit rassuré.", audio: "", skills: "Garde d’enfants", verified: true }
+      { id: "worker-grace", name: "Grâce Yao", role: "Ménage & repassage", experience: 3, availability: "Indisponible", location: "Parcelles Assainies, Dakar", phone: "+221 70 56 78 90", bio: "Je suis méticuleuse et ponctuelle. Je prends soin des espaces de vie et du linge, et je suis à l’aise avec les consignes particulières des familles.", audio: "", skills: "Ménage, repassage", verified: true },
+      { id: "worker-aminata", name: "Aminata Koné", role: "Garde d’enfants", experience: 7, availability: "Disponible", location: "Liberté 6, Dakar", phone: "+221 75 67 89 01", bio: "Je propose un accompagnement doux et fiable pour les enfants, des jeux aux routines du soir. Je communique avec les parents pour que chacun soit rassuré.", audio: "", skills: "Garde d’enfants", verified: true }
     ];
 
     const byId = (id) => document.getElementById(id);
@@ -502,10 +516,19 @@
       return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
     }
 
+    function normalizePhone(phone) {
+      return String(phone).replace(/\D/g, "");
+    }
+
+    function normalizeEmail(email) {
+      return String(email).trim().toLocaleLowerCase("fr");
+    }
+
     function maskedPhone(phone) {
       const digits = String(phone).replace(/\D/g, "");
       const suffix = digits.slice(-2);
-      return String(phone).startsWith("+225") ? `+225 •• •• •• ${suffix}` : `•••••• ${suffix}`;
+      const countryCode = String(phone).match(/^\+\d{1,3}/)?.[0];
+      return `${countryCode ? `${countryCode} ` : ""}•••••• ${suffix}`;
     }
 
     function renderProfiles() {
@@ -537,7 +560,7 @@
             ? `<audio controls preload="none" aria-label="Présentation vocale de ${escapeHtml(profile.name)}" src="${escapeHtml(profile.audio)}"></audio>`
             : `<button type="button" data-action="speak" data-id="${escapeHtml(profile.id)}" aria-label="Écouter la présentation de ${escapeHtml(profile.name)}">▶ Écouter sa présentation</button>`}</div>
           <div class="contact">
-            <span class="contact-number" data-phone="${escapeHtml(profile.phone)}">${escapeHtml(maskedPhone(profile.phone))}</span>
+            <span class="contact-number">${escapeHtml(maskedPhone(profile.phone))}</span>
             <div class="contact-actions">
               <button class="button button-light button-small" type="button" data-action="message" data-id="${escapeHtml(profile.id)}">Envoyer un message</button>
               <button class="button button-light button-small" type="button" data-action="contact" data-id="${escapeHtml(profile.id)}">Demander le contact</button>
@@ -560,7 +583,7 @@
       const users = loadUsers();
       byId("adminUsers").innerHTML = users.length ? users.map((user) => `
         <div class="admin-row">
-          <div><strong>${escapeHtml(user.name)}</strong><p>${escapeHtml(user.role === "candidate" ? "Candidate" : "Client")} · ${escapeHtml(user.phone)}</p></div>
+          <div><strong>${escapeHtml(user.name)}</strong><p>${escapeHtml(user.role === "candidate" ? "Candidate" : "Client")} · ${escapeHtml(user.email || "")} · ${escapeHtml(user.phone)}</p></div>
           <div class="admin-row-actions"><button class="button button-light button-small danger" type="button" data-action="remove-user" data-id="${escapeHtml(user.id)}">Supprimer le compte</button></div>
         </div>`).join("") : '<p class="form-note">Aucun compte inscrit.</p>';
     }
@@ -655,19 +678,39 @@
 
     function openAuth(mode = "login") {
       authMode = mode;
+      byId("authForm").hidden = false;
+      byId("recoveryForm").hidden = true;
+      byId("forgotPasswordRow").hidden = mode !== "login";
       byId("authOverlay").hidden = false;
-      byId("authTitle").textContent = mode === "signup" ? "Créer mon compte" : "Connexion / Inscription";
+      byId("authTitle").textContent = mode === "signup" ? "Créer mon compte" : "Connexion";
       byId("authSubmit").textContent = mode === "signup" ? "Créer mon compte" : "Se connecter";
       byId("authNameField").hidden = mode !== "signup";
       byId("authRoleField").hidden = mode !== "signup";
+      byId("authEmailField").hidden = mode !== "signup";
+      byId("authName").required = mode === "signup";
+      byId("authEmail").required = mode === "signup";
+      byId("authPhone").type = mode === "signup" ? "tel" : "text";
+      byId("authPhone").placeholder = mode === "signup" ? "+221 77 000 00 00" : "E-mail ou +221 77 000 00 00";
+      byId("authIdentityLabel").textContent = mode === "signup" ? "Numéro de téléphone" : "E-mail ou numéro de téléphone";
+      byId("authPassword").autocomplete = mode === "signup" ? "new-password" : "current-password";
       byId("authModeToggle").textContent = mode === "signup" ? "J’ai déjà un compte" : "Créer un compte";
       byId("authHint").firstChild.textContent = mode === "signup" ? "Déjà inscrit·e ? " : "Pas encore de compte ? ";
       byId("authPhone").focus();
     }
 
+    function openPasswordRecovery() {
+      authMode = "recover";
+      byId("authTitle").textContent = "Réinitialiser mon mot de passe";
+      byId("authForm").hidden = true;
+      byId("recoveryForm").hidden = false;
+      byId("forgotPasswordRow").hidden = true;
+      byId("recoveryIdentity").focus();
+    }
+
     function hideAuth() {
       byId("authOverlay").hidden = true;
       byId("authForm").reset();
+      byId("recoveryForm").reset();
     }
 
     function openMessage(profile, type) {
@@ -736,11 +779,35 @@
     byId("authClose").addEventListener("click", hideAuth);
     byId("authOverlay").addEventListener("click", (event) => { if (event.target === byId("authOverlay")) hideAuth(); });
     byId("authModeToggle").addEventListener("click", () => openAuth(authMode === "login" ? "signup" : "login"));
+    byId("forgotPasswordOpen").addEventListener("click", openPasswordRecovery);
+    byId("recoveryCancel").addEventListener("click", () => openAuth("login"));
+    byId("recoveryForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const identity = byId("recoveryIdentity").value.trim();
+      const password = byId("recoveryPassword").value;
+      if (password !== byId("recoveryPasswordConfirm").value) {
+        showToast("Les mots de passe ne correspondent pas.");
+        return;
+      }
+      const users = loadUsers();
+      const user = users.find((item) =>
+        identity.includes("@")
+          ? normalizeEmail(item.email || "") === normalizeEmail(identity)
+          : normalizePhone(item.phone) === normalizePhone(identity)
+      );
+      if (!user) {
+        showToast("Aucun compte ne correspond à cet e-mail ou numéro.");
+        return;
+      }
+      if (!saveUsers(users.map((item) => item.id === user.id ? { ...item, password } : item))) return;
+      openAuth("login");
+      showToast("Mot de passe réinitialisé localement. Vous pouvez vous connecter.");
+    });
     byId("authForm").addEventListener("submit", (event) => {
       event.preventDefault();
       const identity = byId("authPhone").value.trim();
       const password = byId("authPassword").value;
-      if (identity.toLocaleLowerCase("fr") === ADMIN.identity.toLocaleLowerCase("fr") && password === ADMIN.password) {
+      if (authMode === "login" && normalizeEmail(identity) === normalizeEmail(ADMIN.identity) && password === ADMIN.password) {
         if (!saveSession({ id: "janx-admin", name: "Admin", role: "admin" })) return;
         sessionStorage.setItem(SESSION_KEY, "true");
         hideAuth();
@@ -750,36 +817,48 @@
         return;
       }
       if (authMode === "signup") {
-        if (identity.replace(/\D/g, "").length < 7) {
+        const email = normalizeEmail(byId("authEmail").value);
+        if (normalizePhone(identity).length < 7) {
           showToast("Saisissez un numéro de téléphone valide.");
           return;
         }
         const users = loadUsers();
-        const normalizedPhone = identity.replace(/\s+/g, "");
-        if (users.some((user) => String(user.phone).replace(/\s+/g, "") === normalizedPhone)) {
-          showToast("Un compte existe déjà avec ce numéro.");
+        if (users.some((user) =>
+          normalizePhone(user.phone) === normalizePhone(identity) || normalizeEmail(user.email || "") === email
+        )) {
+          if (users.some((user) => normalizePhone(user.phone) === normalizePhone(identity))) {
+            showToast("Un compte existe déjà avec ce numéro.");
+          } else {
+            showToast("Un compte existe déjà avec cette adresse e-mail.");
+          }
           return;
         }
         const user = {
           id: `user-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`,
           phone: identity,
+          email,
           password,
           name: byId("authName").value.trim(),
           role: byId("authRole").value
         };
-        if (!user.name || !saveUsers([...users, user]) || !saveSession({ id: user.id, name: user.name, phone: user.phone, role: user.role })) return;
+        if (!user.name || !saveUsers([...users, user]) || !saveSession({ id: user.id, name: user.name, phone: user.phone, email: user.email, role: user.role })) return;
         hideAuth();
         renderSession();
         showToast(user.role === "candidate" ? "Compte créé. Complétez votre profil pour le soumettre." : "Compte client créé.");
         if (user.role === "candidate") byId("candidateDashboard").scrollIntoView({ behavior: "smooth" });
         return;
       }
-      const user = loadUsers().find((item) => item.phone === identity && item.password === password);
+      const user = loadUsers().find((item) =>
+        (identity.includes("@")
+          ? normalizeEmail(item.email || "") === normalizeEmail(identity)
+          : normalizePhone(item.phone) === normalizePhone(identity)) &&
+        item.password === password
+      );
       if (!user) {
         showToast("Identifiant ou mot de passe incorrect.");
         return;
       }
-      if (!saveSession({ id: user.id, name: user.name, phone: user.phone, role: user.role })) return;
+      if (!saveSession({ id: user.id, name: user.name, phone: user.phone, email: user.email, role: user.role })) return;
       hideAuth();
       renderSession();
       showToast("Connexion réussie.");
@@ -987,7 +1066,7 @@
         return;
       }
       const users = loadUsers();
-      if (users.some((user) => user.id !== currentUser.id && String(user.phone).replace(/\s+/g, "") === phone.replace(/\s+/g, ""))) {
+      if (users.some((user) => user.id !== currentUser.id && normalizePhone(user.phone) === normalizePhone(phone))) {
         showToast("Un autre compte utilise déjà ce numéro.");
         return;
       }
