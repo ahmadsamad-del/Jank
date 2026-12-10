@@ -196,6 +196,7 @@
       </nav>
       <nav class="nav-actions" aria-label="Navigation principale">
         <button class="button button-light button-small" id="authOpen" type="button">Connexion</button>
+        <button class="button button-light button-small" id="profileOpen" type="button" hidden>Mon profil</button>
         <button class="button button-small" id="adminOpen" type="button" hidden>Espace Admin</button>
         <button class="button button-light button-small" id="logoutButton" type="button" hidden>Déconnexion</button>
       </nav>
@@ -217,7 +218,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <img class="hero-photo" src="assets/janx-hero.svg" alt="Illustration d’une femme sénégalaise voilée en tenue wax jaune et tablier sombre, visage sans traits" fetchpriority="high">
+        <img class="hero-photo" src="assets/janx-hero.svg" alt="Illustration animée d’une femme sénégalaise voilée en foulard jaune à motifs et tablier noir, avec un visage lisse sans traits" width="640" height="780" fetchpriority="high">
         <div class="verified-card">✓ Profil vérifié<span>• Awa • Sacré-Cœur</span></div>
       </div>
     </div>
@@ -238,8 +239,8 @@
       <form id="candidateForm">
         <div class="form-grid">
           <div class="form-field"><label for="candidateName">Nom complet</label><input id="candidateName" required maxlength="80"></div>
-          <div class="form-field"><label for="candidatePhone">Mon numéro de téléphone</label><input id="candidatePhone" type="tel" required maxlength="30"></div>
-          <div class="form-field"><label for="candidateLocation">Quartier, ville</label><input id="candidateLocation" required maxlength="80" placeholder="Ex. Sacré-Cœur, Dakar"></div>
+          <div class="form-field"><label for="candidatePhone">Mon numéro de téléphone</label><input id="candidatePhone" type="tel" required maxlength="30" pattern="\+221 (77|76) [0-9]{2} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
+          <div class="form-field"><label for="candidateLocation">Quartier de Dakar</label><input id="candidateLocation" required maxlength="80" list="dakarLocations" placeholder="Ex. Sacré-Cœur, Dakar"></div>
           <div class="form-field"><label for="candidateSkills">Compétences</label><input id="candidateSkills" required maxlength="120" placeholder="Ménage, cuisine, garde d’enfants"></div>
           <div class="form-field"><label for="candidateAvailability">Disponibilité</label><select id="candidateAvailability"><option>Disponible</option><option>Sous 2 semaines</option><option>Indisponible</option></select></div>
           <div class="form-field"><label for="candidateExperience">Expérience (années)</label><input id="candidateExperience" type="number" min="0" max="60" value="0" required></div>
@@ -316,6 +317,22 @@
     </div>
   </section>
 
+  <section class="overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileTitle" hidden>
+    <div class="panel">
+      <div class="panel-head"><div><h2 id="profileTitle">Mon profil</h2><p>Consultez et modifiez les informations de votre compte.</p></div><button class="icon-button" id="profileClose" type="button" aria-label="Fermer">×</button></div>
+      <form id="profileAccountForm">
+        <div class="form-grid">
+          <div class="form-field"><label for="profileName">Nom complet</label><input id="profileName" maxlength="80" autocomplete="name" required></div>
+          <div class="form-field"><label for="profilePhone">Numéro de téléphone</label><input id="profilePhone" type="tel" maxlength="30" autocomplete="tel" required pattern="\+221 (77|76) [0-9]{2} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
+          <div class="form-field form-field-full"><label for="profileEmail">Adresse e-mail</label><input id="profileEmail" type="email" maxlength="254" autocomplete="email"></div>
+          <div class="form-field form-field-full"><label for="profileRole">Rôle du compte</label><input id="profileRole" readonly></div>
+        </div>
+        <p class="form-note">Format accepté : +221 77 ... .. .. ou +221 76 ... .. ..</p>
+        <div class="form-actions"><button class="button" type="submit">Enregistrer mon profil</button><button class="button button-light" id="profileCandidateLink" type="button" hidden>Modifier mon profil public</button></div>
+      </form>
+    </div>
+  </section>
+
   <section class="overlay" id="messageOverlay" role="dialog" aria-modal="true" aria-labelledby="messageTitle" hidden>
     <div class="panel">
       <div class="panel-head"><div><h2 id="messageTitle">Écrire un message</h2><p id="messageSubtitle"></p></div><button class="icon-button" id="messageClose" type="button" aria-label="Fermer">×</button></div>
@@ -337,8 +354,8 @@
             <div class="form-field"><label for="workerRole">Métier / compétence</label><input id="workerRole" required maxlength="80" placeholder="Ex. Aide ménagère"></div>
             <div class="form-field"><label for="workerExperience">Expérience (années)</label><input id="workerExperience" type="number" min="0" max="60" required></div>
             <div class="form-field"><label for="workerAvailability">Disponibilité</label><select id="workerAvailability" required><option>Disponible</option><option>Sous 2 semaines</option><option>Indisponible</option></select></div>
-            <div class="form-field"><label for="workerLocation">Ville / quartier</label><input id="workerLocation" required maxlength="80" placeholder="Ex. Ouakam, Dakar"></div>
-            <div class="form-field"><label for="workerPhone">Téléphone (privé)</label><input id="workerPhone" type="tel" required maxlength="30" placeholder="+221 77 123 45 67"></div>
+            <div class="form-field"><label for="workerLocation">Quartier de Dakar</label><input id="workerLocation" required maxlength="80" list="dakarLocations" placeholder="Ex. Ouakam, Dakar"></div>
+            <div class="form-field"><label for="workerPhone">Téléphone (privé)</label><input id="workerPhone" type="tel" required maxlength="30" pattern="\+221 (77|76) [0-9]{2} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
             <div class="form-field form-field-full"><label for="workerBio">Présentation écrite</label><textarea id="workerBio" required maxlength="600" placeholder="Présentez son expérience, ses qualités et ses services…"></textarea></div>
             <div class="form-field form-field-full">
               <label>Présentation vocale</label>
@@ -363,12 +380,27 @@
       <p class="admin-warning">Les privilèges de démonstration sont contrôlés côté navigateur uniquement. Un déploiement réel doit déplacer l’authentification, les rôles et les données vers un serveur sécurisé.</p>
     </div>
   </section>
+  <datalist id="dakarLocations">
+    <option value="Almadies, Dakar"></option>
+    <option value="Médina, Dakar"></option>
+    <option value="Grand Yoff, Dakar"></option>
+    <option value="Sacré-Cœur, Dakar"></option>
+    <option value="Plateau, Dakar"></option>
+    <option value="Yoff, Dakar"></option>
+    <option value="Ouakam, Dakar"></option>
+    <option value="Mermoz, Dakar"></option>
+    <option value="Parcelles Assainies, Dakar"></option>
+    <option value="Pikine, Dakar"></option>
+    <option value="Guédiawaye, Dakar"></option>
+    <option value="Rufisque, Dakar"></option>
+  </datalist>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
     "use strict";
     // Remplacez ces valeurs avant une démonstration privée. L’authentification HTML seule n’est pas une protection de production.
     const ADMIN = { identity: "admin@janx.sn", password: "JanxDemo2026!" };
+    const ADMIN_NAME = "Ahmad Drame";
     const STORAGE_KEY = "janx-profiles-v1";
     const SESSION_KEY = "janx-admin-session";
     const USERS_KEY = "janx-users-v1";
@@ -520,6 +552,34 @@
       return String(phone).replace(/\D/g, "");
     }
 
+    function isSenegalPhone(phone) {
+      return /^\+221 (77|76) \d{2} \d{2} \d{2}$/.test(String(phone).trim());
+    }
+
+    function isAhmadDrame(user) {
+      return normalizeName(user && user.name) === normalizeName(ADMIN_NAME);
+    }
+
+    function normalizeName(name) {
+      return String(name || "").trim().toLocaleLowerCase("fr").replace(/\s+/g, " ");
+    }
+
+    function ensureAhmadAdmin(user) {
+      if (!user || !isAhmadDrame(user)) return user;
+      const updatedUser = user.role === "admin" ? user : { ...user, role: "admin" };
+      const users = loadUsers().map((item) => item.id === updatedUser.id ? { ...item, role: "admin" } : item);
+      if (users.some((item) => item.id === updatedUser.id)) saveUsers(users);
+      sessionStorage.setItem(USER_SESSION_KEY, JSON.stringify(updatedUser));
+      sessionStorage.setItem(SESSION_KEY, "true");
+      return updatedUser;
+    }
+
+    function isDakarLocation(location) {
+      const normalized = String(location).trim().toLocaleLowerCase("fr");
+      const districts = ["almadies", "medina", "grand yoff", "sacre-coeur", "plateau", "yoff", "ouakam", "ngor", "mermoz", "sicap", "liberte", "parcelles assainies", "pikine", "guediawaye", "rufisque", "hann maristes", "fass", "colobane", "castors", "point e"];
+      return normalized.includes("dakar") || districts.some((district) => normalized === district || normalized.startsWith(`${district},`));
+    }
+
     function normalizeEmail(email) {
       return String(email).trim().toLocaleLowerCase("fr");
     }
@@ -583,7 +643,7 @@
       const users = loadUsers();
       byId("adminUsers").innerHTML = users.length ? users.map((user) => `
         <div class="admin-row">
-          <div><strong>${escapeHtml(user.name)}</strong><p>${escapeHtml(user.role === "candidate" ? "Candidate" : "Client")} · ${escapeHtml(user.email || "")} · ${escapeHtml(user.phone)}</p></div>
+          <div><strong>${escapeHtml(user.name)}</strong><p>${escapeHtml(user.role === "admin" ? "Administrateur" : user.role === "candidate" ? "Candidate" : "Client")} · ${escapeHtml(user.email || "")} · ${escapeHtml(user.phone)}</p></div>
           <div class="admin-row-actions"><button class="button button-light button-small danger" type="button" data-action="remove-user" data-id="${escapeHtml(user.id)}">Supprimer le compte</button></div>
         </div>`).join("") : '<p class="form-note">Aucun compte inscrit.</p>';
     }
@@ -634,8 +694,10 @@
     }
 
     function renderSession() {
+      currentUser = ensureAhmadAdmin(currentUser);
       const loggedIn = Boolean(currentUser);
       byId("authOpen").textContent = loggedIn ? `Bonjour ${currentUser.name || "!"}` : "Connexion";
+      byId("profileOpen").hidden = !loggedIn;
       byId("logoutButton").hidden = !loggedIn;
       byId("candidateDashboard").hidden = !loggedIn || currentUser.role !== "candidate";
       byId("clientDashboard").hidden = !loggedIn || currentUser.role !== "client";
@@ -690,6 +752,8 @@
       byId("authName").required = mode === "signup";
       byId("authEmail").required = mode === "signup";
       byId("authPhone").type = mode === "signup" ? "tel" : "text";
+      if (mode === "signup") byId("authPhone").pattern = "\\+221 (77|76) [0-9]{2} [0-9]{2} [0-9]{2}";
+      else byId("authPhone").removeAttribute("pattern");
       byId("authPhone").placeholder = mode === "signup" ? "+221 77 123 45 67" : "E-mail ou +221 77 123 45 67";
       byId("authIdentityLabel").textContent = mode === "signup" ? "Numéro de téléphone" : "E-mail ou numéro de téléphone";
       byId("authPassword").autocomplete = mode === "signup" ? "new-password" : "current-password";
@@ -711,6 +775,22 @@
       byId("authOverlay").hidden = true;
       byId("authForm").reset();
       byId("recoveryForm").reset();
+    }
+
+    function openProfile() {
+      if (!currentUser) return;
+      byId("profileName").value = currentUser.name || "";
+      byId("profilePhone").value = currentUser.phone || "";
+      byId("profileEmail").value = currentUser.email || "";
+      byId("profileRole").value = currentUser.role === "admin" ? "Administrateur" : currentUser.role === "candidate" ? "Candidate" : "Client";
+      byId("profileCandidateLink").hidden = currentUser.role !== "candidate";
+      byId("profileOverlay").hidden = false;
+      byId("profileName").focus();
+    }
+
+    function hideProfile() {
+      byId("profileOverlay").hidden = true;
+      byId("profileOpen").focus();
     }
 
     function openMessage(profile, type) {
@@ -778,6 +858,47 @@
     });
     byId("authClose").addEventListener("click", hideAuth);
     byId("authOverlay").addEventListener("click", (event) => { if (event.target === byId("authOverlay")) hideAuth(); });
+    byId("profileOpen").addEventListener("click", openProfile);
+    byId("profileClose").addEventListener("click", hideProfile);
+    byId("profileOverlay").addEventListener("click", (event) => { if (event.target === byId("profileOverlay")) hideProfile(); });
+    byId("profileCandidateLink").addEventListener("click", () => {
+      hideProfile();
+      byId("candidateDashboard").scrollIntoView({ behavior: "smooth" });
+    });
+    byId("profileAccountForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!currentUser) return;
+      const phone = byId("profilePhone").value.trim();
+      const email = normalizeEmail(byId("profileEmail").value);
+      if (!isSenegalPhone(phone)) {
+        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 76 ... .. ..");
+        return;
+      }
+      const users = loadUsers();
+      if (users.some((user) => user.id !== currentUser.id && normalizePhone(user.phone) === normalizePhone(phone))) {
+        showToast("Un autre compte utilise déjà ce numéro.");
+        return;
+      }
+      if (users.some((user) => user.id !== currentUser.id && email && normalizeEmail(user.email || "") === email)) {
+        showToast("Un autre compte utilise déjà cette adresse e-mail.");
+        return;
+      }
+      const nextUser = {
+        ...currentUser,
+        name: byId("profileName").value.trim(),
+        phone,
+        email
+      };
+      const existingUser = users.some((user) => user.id === currentUser.id);
+      const updatedUsers = existingUser
+        ? users.map((user) => user.id === currentUser.id ? { ...user, name: nextUser.name, phone, email } : user)
+        : users;
+      if ((existingUser && !saveUsers(updatedUsers)) || !saveSession(nextUser)) return;
+      currentUser = ensureAhmadAdmin(currentUser);
+      hideProfile();
+      renderSession();
+      showToast("Votre profil a été mis à jour.");
+    });
     byId("authModeToggle").addEventListener("click", () => openAuth(authMode === "login" ? "signup" : "login"));
     byId("forgotPasswordOpen").addEventListener("click", openPasswordRecovery);
     byId("recoveryCancel").addEventListener("click", () => openAuth("login"));
@@ -818,8 +939,8 @@
       }
       if (authMode === "signup") {
         const email = normalizeEmail(byId("authEmail").value);
-        if (normalizePhone(identity).length < 7) {
-          showToast("Saisissez un numéro de téléphone valide.");
+        if (!isSenegalPhone(identity)) {
+          showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 76 ... .. ..");
           return;
         }
         const users = loadUsers();
@@ -833,13 +954,14 @@
           }
           return;
         }
+        const name = byId("authName").value.trim();
         const user = {
           id: `user-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`,
           phone: identity,
           email,
           password,
-          name: byId("authName").value.trim(),
-          role: byId("authRole").value
+          name,
+          role: isAhmadDrame({ name }) ? "admin" : byId("authRole").value
         };
         if (!user.name || !saveUsers([...users, user]) || !saveSession({ id: user.id, name: user.name, phone: user.phone, email: user.email, role: user.role })) return;
         hideAuth();
@@ -858,10 +980,11 @@
         showToast("Identifiant ou mot de passe incorrect.");
         return;
       }
-      if (!saveSession({ id: user.id, name: user.name, phone: user.phone, email: user.email, role: user.role })) return;
+      const sessionUser = ensureAhmadAdmin({ id: user.id, name: user.name, phone: user.phone, email: user.email, role: user.role });
+      if (!saveSession(sessionUser)) return;
       hideAuth();
       renderSession();
-      showToast("Connexion réussie.");
+      showToast(sessionUser.role === "admin" ? "Connexion administrateur réussie." : "Connexion réussie.");
     });
     byId("logoutButton").addEventListener("click", () => {
       sessionStorage.removeItem(USER_SESSION_KEY);
@@ -1061,8 +1184,13 @@
       }
       const existing = profiles.find((item) => item.ownerId === currentUser.id);
       const phone = byId("candidatePhone").value.trim();
-      if (phone.replace(/\D/g, "").length < 7) {
-        showToast("Saisissez un numéro de téléphone valide.");
+      const location = byId("candidateLocation").value.trim();
+      if (!isSenegalPhone(phone)) {
+        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 76 ... .. ..");
+        return;
+      }
+      if (!isDakarLocation(location)) {
+        showToast("Indiquez un quartier de Dakar, Sénégal.");
         return;
       }
       const users = loadUsers();
@@ -1081,7 +1209,7 @@
         skills: byId("candidateSkills").value.trim(),
         experience: Number(byId("candidateExperience").value),
         availability: byId("candidateAvailability").value,
-        location: byId("candidateLocation").value.trim(),
+        location,
         phone,
         bio: byId("candidateBio").value.trim(),
         photo: candidatePhoto,
@@ -1104,6 +1232,16 @@
         showToast("Connectez-vous pour gérer les profils.");
         return;
       }
+      const phone = byId("workerPhone").value.trim();
+      const location = byId("workerLocation").value.trim();
+      if (!isSenegalPhone(phone)) {
+        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 76 ... .. ..");
+        return;
+      }
+      if (!isDakarLocation(location)) {
+        showToast("Indiquez un quartier de Dakar, Sénégal.");
+        return;
+      }
       const id = byId("profileId").value || `worker-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`;
       const existing = profiles.find((profile) => profile.id === id);
       const profile = {
@@ -1112,8 +1250,8 @@
         role: byId("workerRole").value.trim(),
         experience: Number(byId("workerExperience").value),
         availability: byId("workerAvailability").value,
-        location: byId("workerLocation").value.trim(),
-        phone: byId("workerPhone").value.trim(),
+        location,
+        phone,
         bio: byId("workerBio").value.trim(),
         audio: pendingAudio || (existing ? existing.audio : ""),
         skills: existing ? existing.skills || "" : "",

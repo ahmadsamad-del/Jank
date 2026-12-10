@@ -2,6 +2,26 @@
   <title id="title">Illustration d’une femme sénégalaise en tenue wax</title>
   <desc id="description">Portrait illustré d’une femme voilée avec un foulard jaune à motifs et un tablier sombre. Son visage est représenté sans traits.</desc>
   <defs>
+    <style>
+      .hero-figure { animation: hero-sway 5.8s ease-in-out infinite; transform-origin: 320px 620px; }
+      .hero-scarf { animation: scarf-breathe 4.2s ease-in-out infinite; transform-origin: 320px 330px; }
+      .hero-spark { animation: spark-float 3.6s ease-in-out infinite; transform-origin: center; }
+      @keyframes hero-sway {
+        0%, 100% { transform: translateY(0) rotate(-0.35deg); }
+        50% { transform: translateY(-7px) rotate(0.35deg); }
+      }
+      @keyframes scarf-breathe {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(1deg) scale(1.012); }
+      }
+      @keyframes spark-float {
+        0%, 100% { transform: translateY(0); opacity: .55; }
+        50% { transform: translateY(-10px); opacity: .9; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-figure, .hero-scarf, .hero-spark { animation: none; }
+      }
+    </style>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f8d77e"/>
       <stop offset="1" stop-color="#e89a51"/>
@@ -17,17 +37,19 @@
     </clipPath>
   </defs>
   <rect width="640" height="780" rx="34" fill="url(#background)"/>
-  <circle cx="512" cy="118" r="92" fill="#ffe59a" opacity=".58"/>
-  <circle cx="93" cy="264" r="46" fill="#fff1c2" opacity=".42"/>
+  <circle class="hero-spark" cx="512" cy="118" r="92" fill="#ffe59a" opacity=".58"/>
+  <circle class="hero-spark" cx="93" cy="264" r="46" fill="#fff1c2" opacity=".42" style="animation-delay:-1.8s"/>
   <path d="M0 600c104-72 175-13 264-53s174-90 376-3v236H0Z" fill="#d77d49" opacity=".4"/>
   <path d="M17 685c80-91 131-74 201-114M620 671c-73-82-119-85-174-113" fill="none" stroke="#fff0b5" stroke-linecap="round" stroke-width="8" opacity=".55"/>
 
+  <g class="hero-figure">
   <path d="M184 402c-53 16-92 65-121 144l-34 96 87 36 83-117 21 219h205l21-219 83 117 87-36-34-96c-29-79-68-128-121-144l-68 58H252Z" fill="url(#wax)"/>
   <path d="M253 431h134l72 349H180Z" fill="#171f1e"/>
   <path d="M277 410v-71h86v71" fill="none" stroke="#171f1e" stroke-linecap="round" stroke-width="19"/>
   <path d="M256 438h128l-18 37H274Z" fill="#273330"/>
   <path d="M296 490h48M290 518h60M284 546h72M278 574h84M272 602h96M266 630h108M260 658h120" stroke="#3b4842" stroke-linecap="round" stroke-width="4" opacity=".7"/>
 
+  <g class="hero-scarf">
   <path d="M194 290c-11-104 25-190 126-200 99-10 153 65 144 174-5 67 14 112 56 168-57 15-98-7-125-61l-10 178H177l22-158c-39 40-83 43-125 24 61-35 106-72 120-125Z" fill="url(#wax)"/>
   <path d="M194 290c-11-104 25-190 126-200 99-10 153 65 144 174-5 67 14 112 56 168-57 15-98-7-125-61l-10 178H177l22-158c-39 40-83 43-125 24 61-35 106-72 120-125Z" fill="none" stroke="#d99c27" stroke-linecap="round" stroke-width="4"/>
   <g clip-path="url(#scarf)" opacity=".8">
@@ -37,7 +59,9 @@
     <circle cx="394" cy="318" r="10" fill="#df6444"/>
     <circle cx="230" cy="398" r="10" fill="#df6444"/>
   </g>
+  </g>
   <path d="M239 253c0-72 35-116 83-116s84 44 84 116v54c0 69-37 113-84 113s-83-44-83-113Z" fill="#8f5947"/>
   <path d="M239 266c14 20 38 29 82 29 48 0 70-12 85-30v-12c0-72-36-116-84-116s-83 44-83 116Z" fill="#8f5947"/>
   <path d="M246 307c7 62 37 102 76 102 41 0 72-40 78-102-20 15-44 22-78 22s-57-7-76-22Z" fill="#9c6752"/>
+  </g>
 </svg>
