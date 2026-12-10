@@ -217,7 +217,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <img class="hero-photo" src="https://images.unsplash.com/photo-1589156191108-c762ff4b96ab?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Femme africaine professionnelle souriante portant un voile" fetchpriority="high">
+        <img class="hero-photo" src="assets/janx-hero.svg" alt="Illustration d’une femme sénégalaise voilée en tenue wax jaune et tablier sombre, visage sans traits" fetchpriority="high">
         <div class="verified-card">✓ Profil vérifié<span>• Awa • Sacré-Cœur</span></div>
       </div>
     </div>
@@ -284,8 +284,8 @@
   <footer>
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> JANX · La confiance commence par une rencontre.</span>
-      <span>À Dakar : des profils près de vous, de Sacré-Cœur à Yoff.</span>
-      <span><a href="#accueil">Accueil</a> · <a href="#profils">Annuaire</a> · <a href="mailto:bonjour@janx.ci">bonjour@janx.ci</a></span>
+      <span>À Dakar, Sénégal : des profils près de vous, de Sacré-Cœur à Yoff.</span>
+      <span><a href="#accueil">Accueil</a> · <a href="#profils">Annuaire</a> · <a href="mailto:bonjour@janx.sn">bonjour@janx.sn</a></span>
       <span>Prototype local : vos données restent dans ce navigateur.</span>
     </div>
   </footer>
@@ -295,7 +295,7 @@
       <div class="panel-head"><div><h2 id="authTitle">Connexion / Inscription</h2><p>Créez un compte JANX ou connectez-vous.</p></div><button class="icon-button" id="authClose" type="button" aria-label="Fermer">×</button></div>
       <form id="authForm">
         <div class="form-grid">
-          <div class="form-field form-field-full"><label for="authPhone" id="authIdentityLabel">E-mail ou numéro de téléphone</label><input id="authPhone" autocomplete="username" required placeholder="E-mail ou +221 77 000 00 00"></div>
+          <div class="form-field form-field-full"><label for="authPhone" id="authIdentityLabel">E-mail ou numéro de téléphone</label><input id="authPhone" autocomplete="username" required placeholder="E-mail ou +221 77 123 45 67"></div>
           <div class="form-field form-field-full" id="authEmailField" hidden><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="email" maxlength="254"></div>
           <div class="form-field form-field-full"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6"></div>
           <div class="form-field form-field-full" id="authNameField" hidden><label for="authName">Nom complet</label><input id="authName" maxlength="80" autocomplete="name"></div>
@@ -306,7 +306,7 @@
         <div class="form-actions"><button class="button" id="authSubmit" type="submit">Se connecter</button></div>
       </form>
       <form id="recoveryForm" hidden>
-        <div class="form-field"><label for="recoveryIdentity">E-mail ou numéro de téléphone du compte</label><input id="recoveryIdentity" autocomplete="username" required placeholder="E-mail ou +221 77 000 00 00"></div>
+        <div class="form-field"><label for="recoveryIdentity">E-mail ou numéro de téléphone du compte</label><input id="recoveryIdentity" autocomplete="username" required placeholder="E-mail ou +221 77 123 45 67"></div>
         <div class="form-field" style="margin-top:13px"><label for="recoveryPassword">Nouveau mot de passe</label><input id="recoveryPassword" type="password" autocomplete="new-password" required minlength="6"></div>
         <div class="form-field" style="margin-top:13px"><label for="recoveryPasswordConfirm">Confirmer le nouveau mot de passe</label><input id="recoveryPasswordConfirm" type="password" autocomplete="new-password" required minlength="6"></div>
         <p class="form-note">Prototype local : la réinitialisation est enregistrée dans ce navigateur. Un service sécurisé pourra remplacer ce flux lorsque le backend sera connecté.</p>
@@ -338,7 +338,7 @@
             <div class="form-field"><label for="workerExperience">Expérience (années)</label><input id="workerExperience" type="number" min="0" max="60" required></div>
             <div class="form-field"><label for="workerAvailability">Disponibilité</label><select id="workerAvailability" required><option>Disponible</option><option>Sous 2 semaines</option><option>Indisponible</option></select></div>
             <div class="form-field"><label for="workerLocation">Ville / quartier</label><input id="workerLocation" required maxlength="80" placeholder="Ex. Ouakam, Dakar"></div>
-            <div class="form-field"><label for="workerPhone">Téléphone (privé)</label><input id="workerPhone" type="tel" required maxlength="30" placeholder="+221 77 000 00 00"></div>
+            <div class="form-field"><label for="workerPhone">Téléphone (privé)</label><input id="workerPhone" type="tel" required maxlength="30" placeholder="+221 77 123 45 67"></div>
             <div class="form-field form-field-full"><label for="workerBio">Présentation écrite</label><textarea id="workerBio" required maxlength="600" placeholder="Présentez son expérience, ses qualités et ses services…"></textarea></div>
             <div class="form-field form-field-full">
               <label>Présentation vocale</label>
@@ -368,19 +368,19 @@
   <script>
     "use strict";
     // Remplacez ces valeurs avant une démonstration privée. L’authentification HTML seule n’est pas une protection de production.
-    const ADMIN = { identity: "admin@janx.ci", password: "JanxDemo2026!" };
+    const ADMIN = { identity: "admin@janx.sn", password: "JanxDemo2026!" };
     const STORAGE_KEY = "janx-profiles-v1";
     const SESSION_KEY = "janx-admin-session";
     const USERS_KEY = "janx-users-v1";
     const USER_SESSION_KEY = "janx-user-session";
     const MESSAGES_KEY = "janx-messages-v1";
     const seedProfiles = [
-      { id: "worker-ama", name: "Ama Kouassi", role: "Aide ménagère", experience: 6, availability: "Disponible", location: "Ouakam, Dakar", phone: "+221 77 12 34 56", bio: "Sérieuse et organisée, j’accompagne les familles pour l’entretien de la maison et le repassage. Je travaille avec soin et je m’adapte aux habitudes de chaque foyer.", audio: "", skills: "Ménage, repassage", verified: true },
-      { id: "worker-marie", name: "Marie N’Guessan", role: "Garde d’enfants", experience: 8, availability: "Sous 2 semaines", location: "Yoff, Dakar", phone: "+221 78 23 45 67", bio: "J’aime accompagner les enfants dans leurs découvertes et leurs routines. J’ai de l’expérience avec les tout-petits et je veille toujours à leur sécurité et à leur bien-être.", audio: "", skills: "Garde d’enfants", verified: true },
-      { id: "worker-fatou", name: "Fatou Diop", role: "Cuisinière à domicile", experience: 5, availability: "Disponible", location: "Grand Yoff, Dakar", phone: "+221 76 34 56 78", bio: "Je prépare des repas familiaux et des plats du quotidien, avec une attention particulière à la propreté et aux préférences de chacun. Je peux aussi aider pour les courses.", audio: "", skills: "Cuisine, courses", verified: true },
-      { id: "worker-awa", name: "Awa Traoré", role: "Aide ménagère", experience: 4, availability: "Disponible", location: "Sacré-Cœur, Dakar", phone: "+221 77 45 67 89", bio: "Patiente et attentionnée, j’aide au quotidien pour les tâches de la maison. Le respect et l’écoute sont essentiels dans mon travail.", audio: "", skills: "Ménage, cuisine", verified: true },
-      { id: "worker-grace", name: "Grâce Yao", role: "Ménage & repassage", experience: 3, availability: "Indisponible", location: "Parcelles Assainies, Dakar", phone: "+221 70 56 78 90", bio: "Je suis méticuleuse et ponctuelle. Je prends soin des espaces de vie et du linge, et je suis à l’aise avec les consignes particulières des familles.", audio: "", skills: "Ménage, repassage", verified: true },
-      { id: "worker-aminata", name: "Aminata Koné", role: "Garde d’enfants", experience: 7, availability: "Disponible", location: "Liberté 6, Dakar", phone: "+221 75 67 89 01", bio: "Je propose un accompagnement doux et fiable pour les enfants, des jeux aux routines du soir. Je communique avec les parents pour que chacun soit rassuré.", audio: "", skills: "Garde d’enfants", verified: true }
+      { id: "worker-ama", name: "Ama Kouassi", role: "Aide ménagère", experience: 6, availability: "Disponible", location: "Almadies, Dakar", phone: "+221 77 123 45 67", bio: "Sérieuse et organisée, j’accompagne les familles pour l’entretien de la maison et le repassage. Je travaille avec soin et je m’adapte aux habitudes de chaque foyer.", audio: "", skills: "Ménage, repassage", verified: true },
+      { id: "worker-marie", name: "Marie N’Guessan", role: "Garde d’enfants", experience: 8, availability: "Sous 2 semaines", location: "Médina, Dakar", phone: "+221 76 234 56 78", bio: "J’aime accompagner les enfants dans leurs découvertes et leurs routines. J’ai de l’expérience avec les tout-petits et je veille toujours à leur sécurité et à leur bien-être.", audio: "", skills: "Garde d’enfants", verified: true },
+      { id: "worker-fatou", name: "Fatou Diop", role: "Cuisinière à domicile", experience: 5, availability: "Disponible", location: "Grand Yoff, Dakar", phone: "+221 77 345 67 89", bio: "Je prépare des repas familiaux et des plats du quotidien, avec une attention particulière à la propreté et aux préférences de chacun. Je peux aussi aider pour les courses.", audio: "", skills: "Cuisine, courses", verified: true },
+      { id: "worker-awa", name: "Awa Traoré", role: "Aide ménagère", experience: 4, availability: "Disponible", location: "Sacré-Cœur, Dakar", phone: "+221 77 456 78 90", bio: "Patiente et attentionnée, j’aide au quotidien pour les tâches de la maison. Le respect et l’écoute sont essentiels dans mon travail.", audio: "", skills: "Ménage, cuisine", verified: true },
+      { id: "worker-grace", name: "Grâce Yao", role: "Ménage & repassage", experience: 3, availability: "Indisponible", location: "Plateau, Dakar", phone: "+221 76 567 89 01", bio: "Je suis méticuleuse et ponctuelle. Je prends soin des espaces de vie et du linge, et je suis à l’aise avec les consignes particulières des familles.", audio: "", skills: "Ménage, repassage", verified: true },
+      { id: "worker-aminata", name: "Aminata Koné", role: "Garde d’enfants", experience: 7, availability: "Disponible", location: "Yoff, Dakar", phone: "+221 77 678 90 12", bio: "Je propose un accompagnement doux et fiable pour les enfants, des jeux aux routines du soir. Je communique avec les parents pour que chacun soit rassuré.", audio: "", skills: "Garde d’enfants", verified: true }
     ];
 
     const byId = (id) => document.getElementById(id);
@@ -690,7 +690,7 @@
       byId("authName").required = mode === "signup";
       byId("authEmail").required = mode === "signup";
       byId("authPhone").type = mode === "signup" ? "tel" : "text";
-      byId("authPhone").placeholder = mode === "signup" ? "+221 77 000 00 00" : "E-mail ou +221 77 000 00 00";
+      byId("authPhone").placeholder = mode === "signup" ? "+221 77 123 45 67" : "E-mail ou +221 77 123 45 67";
       byId("authIdentityLabel").textContent = mode === "signup" ? "Numéro de téléphone" : "E-mail ou numéro de téléphone";
       byId("authPassword").autocomplete = mode === "signup" ? "new-password" : "current-password";
       byId("authModeToggle").textContent = mode === "signup" ? "J’ai déjà un compte" : "Créer un compte";
