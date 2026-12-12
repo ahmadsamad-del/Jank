@@ -1,67 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 780" role="img" aria-labelledby="title description">
-  <title id="title">Illustration d’une femme sénégalaise en tenue wax</title>
-  <desc id="description">Portrait illustré d’une femme voilée avec un foulard jaune à motifs et un tablier sombre. Son visage est représenté sans traits.</desc>
+  <title id="title">Aide à domicile préparant un repas</title>
+  <desc id="description">Illustration professionnelle d’une femme sénégalaise avec un foulard jaune préparant un repas dans une cuisine lumineuse.</desc>
   <defs>
-    <style>
-      .hero-figure { animation: hero-sway 5.8s ease-in-out infinite; transform-origin: 320px 620px; }
-      .hero-scarf { animation: scarf-breathe 4.2s ease-in-out infinite; transform-origin: 320px 330px; }
-      .hero-spark { animation: spark-float 3.6s ease-in-out infinite; transform-origin: center; }
-      @keyframes hero-sway {
-        0%, 100% { transform: translateY(0) rotate(-0.35deg); }
-        50% { transform: translateY(-7px) rotate(0.35deg); }
-      }
-      @keyframes scarf-breathe {
-        0%, 100% { transform: rotate(0deg) scale(1); }
-        50% { transform: rotate(1deg) scale(1.012); }
-      }
-      @keyframes spark-float {
-        0%, 100% { transform: translateY(0); opacity: .55; }
-        50% { transform: translateY(-10px); opacity: .9; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .hero-figure, .hero-scarf, .hero-spark { animation: none; }
-      }
-    </style>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f8d77e"/>
-      <stop offset="1" stop-color="#e89a51"/>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7d979"/>
+      <stop offset="1" stop-color="#e79a56"/>
     </linearGradient>
-    <pattern id="wax" width="54" height="54" patternUnits="userSpaceOnUse">
-      <rect width="54" height="54" fill="#f3c83f"/>
-      <path d="M27 3 34 17 51 20 39 31 42 49 27 40 12 49 15 31 3 20 20 17Z" fill="#df6444"/>
-      <circle cx="27" cy="27" r="6" fill="#17544b"/>
-      <path d="M0 0 12 12M42 42 54 54M54 0 42 12M12 42 0 54" stroke="#fff1b1" stroke-width="3"/>
+    <linearGradient id="apron" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#24594f"/>
+      <stop offset="1" stop-color="#123c35"/>
+    </linearGradient>
+    <pattern id="scarfPattern" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="48" height="48" fill="#f2c638"/>
+      <path d="M24 2 30 17 46 24 30 31 24 46 18 31 2 24 18 17Z" fill="#df6444"/>
+      <circle cx="24" cy="24" r="5" fill="#17544b"/>
+      <path d="M0 0 12 12M36 36 48 48M48 0 36 12M12 36 0 48" stroke="#fff1b2" stroke-width="2"/>
     </pattern>
-    <clipPath id="scarf">
-      <path d="M194 290c-11-104 25-190 126-200 99-10 153 65 144 174-5 67 14 112 56 168-57 15-98-7-125-61l-10 178H177l22-158c-39 40-83 43-125 24 61-35 106-72 120-125Z"/>
+    <clipPath id="scarfClip">
+      <path d="M218 264c-7-93 29-166 109-174 83-8 139 55 136 150-2 59 15 100 51 141-47 18-90 2-117-42l-7 151H207l18-137c-34 35-75 38-111 20 49-32 90-64 104-109Z"/>
     </clipPath>
+    <style>
+      .figure { animation: breathe 5.4s ease-in-out infinite; transform-origin: 325px 680px; }
+      .steam { animation: steam 3.2s ease-in-out infinite; }
+      .steam.two { animation-delay: -1.2s; }
+      @keyframes breathe { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+      @keyframes steam { 0% { transform: translateY(12px); opacity: 0 } 35% { opacity: .75 } 100% { transform: translateY(-18px); opacity: 0 } }
+      @media (prefers-reduced-motion: reduce) { .figure, .steam { animation: none; } }
+    </style>
   </defs>
-  <rect width="640" height="780" rx="34" fill="url(#background)"/>
-  <circle class="hero-spark" cx="512" cy="118" r="92" fill="#ffe59a" opacity=".58"/>
-  <circle class="hero-spark" cx="93" cy="264" r="46" fill="#fff1c2" opacity=".42" style="animation-delay:-1.8s"/>
-  <path d="M0 600c104-72 175-13 264-53s174-90 376-3v236H0Z" fill="#d77d49" opacity=".4"/>
-  <path d="M17 685c80-91 131-74 201-114M620 671c-73-82-119-85-174-113" fill="none" stroke="#fff0b5" stroke-linecap="round" stroke-width="8" opacity=".55"/>
 
-  <g class="hero-figure">
-  <path d="M184 402c-53 16-92 65-121 144l-34 96 87 36 83-117 21 219h205l21-219 83 117 87-36-34-96c-29-79-68-128-121-144l-68 58H252Z" fill="url(#wax)"/>
-  <path d="M253 431h134l72 349H180Z" fill="#171f1e"/>
-  <path d="M277 410v-71h86v71" fill="none" stroke="#171f1e" stroke-linecap="round" stroke-width="19"/>
-  <path d="M256 438h128l-18 37H274Z" fill="#273330"/>
-  <path d="M296 490h48M290 518h60M284 546h72M278 574h84M272 602h96M266 630h108M260 658h120" stroke="#3b4842" stroke-linecap="round" stroke-width="4" opacity=".7"/>
+  <rect width="640" height="780" rx="34" fill="url(#wall)"/>
+  <circle cx="535" cy="117" r="95" fill="#ffe69a" opacity=".62"/>
+  <circle cx="82" cy="205" r="44" fill="#fff2c3" opacity=".4"/>
+  <path d="M0 605c96-69 183-29 274-64 107-42 207-74 366-14v253H0Z" fill="#ca7447" opacity=".34"/>
 
-  <g class="hero-scarf">
-  <path d="M194 290c-11-104 25-190 126-200 99-10 153 65 144 174-5 67 14 112 56 168-57 15-98-7-125-61l-10 178H177l22-158c-39 40-83 43-125 24 61-35 106-72 120-125Z" fill="url(#wax)"/>
-  <path d="M194 290c-11-104 25-190 126-200 99-10 153 65 144 174-5 67 14 112 56 168-57 15-98-7-125-61l-10 178H177l22-158c-39 40-83 43-125 24 61-35 106-72 120-125Z" fill="none" stroke="#d99c27" stroke-linecap="round" stroke-width="4"/>
-  <g clip-path="url(#scarf)" opacity=".8">
-    <path d="M150 140h370M145 194h390M137 248h405M128 302h425M120 356h440M112 410h455M105 464h470" stroke="#fff0a4" stroke-width="7"/>
-    <path d="m160 128 23 23-23 23-23-23Zm108 54 23 23-23 23-23-23Zm140-54 23 23-23 23-23-23Zm-81 162 23 23-23 23-23-23Zm126 108 23 23-23 23-23-23Z" fill="#17544b"/>
-    <circle cx="202" cy="236" r="10" fill="#df6444"/>
-    <circle cx="394" cy="318" r="10" fill="#df6444"/>
-    <circle cx="230" cy="398" r="10" fill="#df6444"/>
+  <g opacity=".9">
+    <rect x="66" y="153" width="99" height="189" rx="15" fill="#fffaf0"/>
+    <rect x="79" y="169" width="73" height="76" rx="8" fill="#dce9df"/>
+    <path d="M91 190h49M91 205h49M91 220h35" stroke="#90aa9d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="115" cy="284" r="21" fill="#f2c638"/>
+    <path d="M107 284h16M115 276v16" stroke="#17544b" stroke-width="4" stroke-linecap="round"/>
   </g>
+
+  <g class="figure">
+    <path d="M197 399c-51 17-87 63-112 136l-27 95 86 35 78-110 23 225h204l23-225 78 110 86-35-27-95c-25-73-61-119-112-136l-70 61H267Z" fill="url(#apron)"/>
+    <path d="M250 423h150l68 357H182Z" fill="#173f38"/>
+    <path d="M272 417h106l-10 57h-86Z" fill="#f7f1df"/>
+    <path d="M295 489h60M286 522h78M280 555h90M274 588h102M268 621h114" stroke="#3b6258" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+
+    <path d="M218 264c-7-93 29-166 109-174 83-8 139 55 136 150-2 59 15 100 51 141-47 18-90 2-117-42l-7 151H207l18-137c-34 35-75 38-111 20 49-32 90-64 104-109Z" fill="url(#scarfPattern)"/>
+    <path d="M218 264c-7-93 29-166 109-174 83-8 139 55 136 150-2 59 15 100 51 141-47 18-90 2-117-42l-7 151H207l18-137c-34 35-75 38-111 20 49-32 90-64 104-109Z" fill="none" stroke="#d79d26" stroke-width="5" stroke-linejoin="round"/>
+    <g clip-path="url(#scarfClip)" opacity=".7">
+      <path d="M159 151h360M153 207h380M147 263h396M140 319h410M134 375h425" stroke="#fff1b2" stroke-width="8"/>
+    </g>
+
+    <path d="M259 244c0-70 31-111 69-111 40 0 72 41 72 111v59c0 69-31 112-72 112-39 0-69-43-69-112Z" fill="#9a624e"/>
+    <path d="M259 255c14 18 40 27 69 27 31 0 56-9 72-28v-10c0-70-32-111-72-111-38 0-69 41-69 111Z" fill="#9a624e"/>
+    <path d="M275 304c8 56 29 90 53 90 25 0 47-34 55-90-16 11-34 17-55 17-20 0-38-6-53-17Z" fill="#a76d58"/>
+    <path d="M306 313c11 7 33 7 44 0" fill="none" stroke="#754639" stroke-width="4" stroke-linecap="round"/>
+    <path d="M312 287c5 4 11 4 16 0M348 287c5 4 11 4 16 0" fill="none" stroke="#3f2924" stroke-width="4" stroke-linecap="round"/>
+    <path d="M285 268c11-8 24-9 35-2M358 266c11-7 23-6 34 2" fill="none" stroke="#3f2924" stroke-width="5" stroke-linecap="round"/>
+
+    <path d="M205 433c-35 23-57 72-72 119l98 28 50-93Z" fill="#9a624e"/>
+    <path d="M447 433c35 23 57 72 72 119l-98 28-50-93Z" fill="#9a624e"/>
+    <path d="M225 500c42-22 79-16 100 11 21-27 58-33 100-11l-18 75H243Z" fill="#f8f2dd"/>
   </g>
-  <path d="M239 253c0-72 35-116 83-116s84 44 84 116v54c0 69-37 113-84 113s-83-44-83-113Z" fill="#8f5947"/>
-  <path d="M239 266c14 20 38 29 82 29 48 0 70-12 85-30v-12c0-72-36-116-84-116s-83 44-83 116Z" fill="#8f5947"/>
-  <path d="M246 307c7 62 37 102 76 102 41 0 72-40 78-102-20 15-44 22-78 22s-57-7-76-22Z" fill="#9c6752"/>
+
+  <g>
+    <rect x="0" y="653" width="640" height="127" fill="#f5efe1"/>
+    <rect x="63" y="570" width="514" height="84" rx="18" fill="#fffaf0"/>
+    <rect x="63" y="570" width="514" height="22" rx="11" fill="#d8c69d"/>
+    <ellipse cx="320" cy="602" rx="79" ry="29" fill="#b8cbbf"/>
+    <ellipse cx="320" cy="594" rx="66" ry="24" fill="#e9eee8"/>
+    <ellipse cx="320" cy="589" rx="55" ry="17" fill="#d17d43"/>
+    <path d="M273 580c10-27 26-40 47-40 23 0 38 14 48 40" fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"/>
+    <path class="steam" d="M298 544c-13-18 12-29 0-47" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path class="steam two" d="M337 543c-13-18 12-29 0-47" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="m226 547 40 34M414 547l-40 34" stroke="#f2c638" stroke-width="12" stroke-linecap="round"/>
   </g>
 </svg>

@@ -130,6 +130,9 @@
     .form-field textarea { min-height: 95px; resize: vertical; }
     .form-note { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
     .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .profile-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .profile-section h3 { margin-bottom: 4px; font-size: 1.05rem; }
+    .profile-section > p { margin-bottom: 13px; color: var(--muted); font-size: .87rem; }
     .recording-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
     .recording-status { color: var(--muted); font-size: .85rem; }
     .admin-list { display: grid; gap: 9px; margin-top: 20px; }
@@ -218,7 +221,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <img class="hero-photo" src="assets/janx-hero.svg" alt="Illustration animée d’une femme sénégalaise voilée en foulard jaune à motifs et tablier noir, avec un visage lisse sans traits" width="640" height="780" fetchpriority="high">
+        <img class="hero-photo" src="assets/janx-hero.svg" alt="Illustration professionnelle d’une aide à domicile sénégalaise préparant un repas dans une cuisine" width="640" height="780" fetchpriority="high">
         <div class="verified-card">✓ Profil vérifié<span>• Awa • Sacré-Cœur</span></div>
       </div>
     </div>
@@ -239,7 +242,7 @@
       <form id="candidateForm">
         <div class="form-grid">
           <div class="form-field"><label for="candidateName">Nom complet</label><input id="candidateName" required maxlength="80"></div>
-          <div class="form-field"><label for="candidatePhone">Mon numéro de téléphone</label><input id="candidatePhone" type="tel" required maxlength="30" pattern="\+221 (77|76) [0-9]{2} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
+          <div class="form-field"><label for="candidatePhone">Mon numéro de téléphone</label><input id="candidatePhone" type="tel" required maxlength="30" pattern="\+221 (77|78) [0-9]{3} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
           <div class="form-field"><label for="candidateLocation">Quartier de Dakar</label><input id="candidateLocation" required maxlength="80" list="dakarLocations" placeholder="Ex. Sacré-Cœur, Dakar"></div>
           <div class="form-field"><label for="candidateSkills">Compétences</label><input id="candidateSkills" required maxlength="120" placeholder="Ménage, cuisine, garde d’enfants"></div>
           <div class="form-field"><label for="candidateAvailability">Disponibilité</label><select id="candidateAvailability"><option>Disponible</option><option>Sous 2 semaines</option><option>Indisponible</option></select></div>
@@ -323,12 +326,35 @@
       <form id="profileAccountForm">
         <div class="form-grid">
           <div class="form-field"><label for="profileName">Nom complet</label><input id="profileName" maxlength="80" autocomplete="name" required></div>
-          <div class="form-field"><label for="profilePhone">Numéro de téléphone</label><input id="profilePhone" type="tel" maxlength="30" autocomplete="tel" required pattern="\+221 (77|76) [0-9]{2} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
+          <div class="form-field"><label for="profilePhone">Numéro de téléphone</label><input id="profilePhone" type="tel" maxlength="30" autocomplete="tel" required pattern="\+221 (77|78) [0-9]{3} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
           <div class="form-field form-field-full"><label for="profileEmail">Adresse e-mail</label><input id="profileEmail" type="email" maxlength="254" autocomplete="email"></div>
           <div class="form-field form-field-full"><label for="profileRole">Rôle du compte</label><input id="profileRole" readonly></div>
         </div>
-        <p class="form-note">Format accepté : +221 77 ... .. .. ou +221 76 ... .. ..</p>
-        <div class="form-actions"><button class="button" type="submit">Enregistrer mon profil</button><button class="button button-light" id="profileCandidateLink" type="button" hidden>Modifier mon profil public</button></div>
+        <p class="form-note">Format accepté : +221 77 ... .. .. ou +221 78 ... .. ..</p>
+        <section class="profile-section" id="profileCandidateFields" hidden aria-labelledby="profilePublicTitle">
+          <h3 id="profilePublicTitle">Informations publiques</h3>
+          <p>Ces informations apparaissent dans l’annuaire JANX.</p>
+          <div class="form-grid">
+            <div class="form-field"><label for="profileLocation">Quartier de Dakar</label><input id="profileLocation" maxlength="80" list="dakarLocations" placeholder="Ex. Sacré-Cœur, Dakar"></div>
+            <div class="form-field"><label for="profileSkills">Métier / compétences</label><input id="profileSkills" maxlength="120" placeholder="Ménage, cuisine, garde d’enfants"></div>
+            <div class="form-field"><label for="profileAvailability">Disponibilité</label><select id="profileAvailability"><option>Disponible</option><option>Sous 2 semaines</option><option>Indisponible</option></select></div>
+            <div class="form-field"><label for="profileExperience">Expérience (années)</label><input id="profileExperience" type="number" min="0" max="60" value="0"></div>
+            <div class="form-field form-field-full"><label for="profileBio">Présentation écrite</label><textarea id="profileBio" maxlength="600" placeholder="Présentez votre expérience et vos services…"></textarea></div>
+            <div class="form-field form-field-full">
+              <label for="profileAudioFile">Présentation vocale</label>
+              <input id="profileAudioFile" type="file" accept="audio/*">
+              <p class="form-note">Ajoutez un fichier audio ou enregistrez une nouvelle présentation.</p>
+              <div class="recording-tools">
+                <button class="button button-light button-small" id="profileRecordStart" type="button">● Enregistrer</button>
+                <button class="button button-light button-small" id="profileRecordStop" type="button" disabled>■ Arrêter</button>
+                <button class="button button-light button-small" id="profileAudioPlay" type="button" disabled>▶ Écouter</button>
+                <span class="recording-status" id="profileRecordingStatus" aria-live="polite">Aucune bio vocale enregistrée.</span>
+              </div>
+              <audio id="profileAudioPreview" controls hidden></audio>
+            </div>
+          </div>
+        </section>
+        <div class="form-actions"><button class="button" type="submit">Enregistrer mon profil</button></div>
       </form>
     </div>
   </section>
@@ -355,7 +381,7 @@
             <div class="form-field"><label for="workerExperience">Expérience (années)</label><input id="workerExperience" type="number" min="0" max="60" required></div>
             <div class="form-field"><label for="workerAvailability">Disponibilité</label><select id="workerAvailability" required><option>Disponible</option><option>Sous 2 semaines</option><option>Indisponible</option></select></div>
             <div class="form-field"><label for="workerLocation">Quartier de Dakar</label><input id="workerLocation" required maxlength="80" list="dakarLocations" placeholder="Ex. Ouakam, Dakar"></div>
-            <div class="form-field"><label for="workerPhone">Téléphone (privé)</label><input id="workerPhone" type="tel" required maxlength="30" pattern="\+221 (77|76) [0-9]{2} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
+            <div class="form-field"><label for="workerPhone">Téléphone (privé)</label><input id="workerPhone" type="tel" required maxlength="30" pattern="\+221 (77|78) [0-9]{3} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
             <div class="form-field form-field-full"><label for="workerBio">Présentation écrite</label><textarea id="workerBio" required maxlength="600" placeholder="Présentez son expérience, ses qualités et ses services…"></textarea></div>
             <div class="form-field form-field-full">
               <label>Présentation vocale</label>
@@ -401,18 +427,18 @@
     // Remplacez ces valeurs avant une démonstration privée. L’authentification HTML seule n’est pas une protection de production.
     const ADMIN = { identity: "admin@janx.sn", password: "JanxDemo2026!" };
     const ADMIN_NAME = "Ahmad Drame";
-    const STORAGE_KEY = "janx-profiles-v1";
+    const STORAGE_KEY = "janx-profiles-v2";
     const SESSION_KEY = "janx-admin-session";
     const USERS_KEY = "janx-users-v1";
     const USER_SESSION_KEY = "janx-user-session";
     const MESSAGES_KEY = "janx-messages-v1";
     const seedProfiles = [
-      { id: "worker-ama", name: "Ama Kouassi", role: "Aide ménagère", experience: 6, availability: "Disponible", location: "Almadies, Dakar", phone: "+221 77 123 45 67", bio: "Sérieuse et organisée, j’accompagne les familles pour l’entretien de la maison et le repassage. Je travaille avec soin et je m’adapte aux habitudes de chaque foyer.", audio: "", skills: "Ménage, repassage", verified: true },
-      { id: "worker-marie", name: "Marie N’Guessan", role: "Garde d’enfants", experience: 8, availability: "Sous 2 semaines", location: "Médina, Dakar", phone: "+221 76 234 56 78", bio: "J’aime accompagner les enfants dans leurs découvertes et leurs routines. J’ai de l’expérience avec les tout-petits et je veille toujours à leur sécurité et à leur bien-être.", audio: "", skills: "Garde d’enfants", verified: true },
-      { id: "worker-fatou", name: "Fatou Diop", role: "Cuisinière à domicile", experience: 5, availability: "Disponible", location: "Grand Yoff, Dakar", phone: "+221 77 345 67 89", bio: "Je prépare des repas familiaux et des plats du quotidien, avec une attention particulière à la propreté et aux préférences de chacun. Je peux aussi aider pour les courses.", audio: "", skills: "Cuisine, courses", verified: true },
-      { id: "worker-awa", name: "Awa Traoré", role: "Aide ménagère", experience: 4, availability: "Disponible", location: "Sacré-Cœur, Dakar", phone: "+221 77 456 78 90", bio: "Patiente et attentionnée, j’aide au quotidien pour les tâches de la maison. Le respect et l’écoute sont essentiels dans mon travail.", audio: "", skills: "Ménage, cuisine", verified: true },
-      { id: "worker-grace", name: "Grâce Yao", role: "Ménage & repassage", experience: 3, availability: "Indisponible", location: "Plateau, Dakar", phone: "+221 76 567 89 01", bio: "Je suis méticuleuse et ponctuelle. Je prends soin des espaces de vie et du linge, et je suis à l’aise avec les consignes particulières des familles.", audio: "", skills: "Ménage, repassage", verified: true },
-      { id: "worker-aminata", name: "Aminata Koné", role: "Garde d’enfants", experience: 7, availability: "Disponible", location: "Yoff, Dakar", phone: "+221 77 678 90 12", bio: "Je propose un accompagnement doux et fiable pour les enfants, des jeux aux routines du soir. Je communique avec les parents pour que chacun soit rassuré.", audio: "", skills: "Garde d’enfants", verified: true }
+      { id: "worker-fatou-ndiaye", name: "Fatou Ndiaye", role: "Aide ménagère", experience: 6, availability: "Disponible", location: "Sacré-Cœur, Dakar", phone: "+221 77 214 58 36", bio: "Je suis organisée et attentive aux besoins de chaque foyer. J’interviens pour l’entretien, le repassage et la remise en ordre des espaces, avec ponctualité et discrétion.", audio: "", skills: "Ménage, repassage", verified: true },
+      { id: "worker-awa-diop", name: "Awa Diop", role: "Garde d’enfants", experience: 8, availability: "Sous 2 semaines", location: "Médina, Dakar", phone: "+221 78 326 41 95", bio: "J’accompagne les enfants avec douceur dans leurs activités, leurs repas et leurs routines. Je suis attentive à leur sécurité et communique régulièrement avec les parents.", audio: "", skills: "Garde d’enfants, aide aux devoirs", verified: true },
+      { id: "worker-mame-diarra-ba", name: "Mame Diarra Ba", role: "Cuisinière à domicile", experience: 5, availability: "Disponible", location: "Grand Yoff, Dakar", phone: "+221 77 438 72 10", bio: "Je prépare des repas sénégalais et familiaux avec soin, en respectant les goûts de chacun. Je peux aussi prendre en charge les courses et la mise en ordre de la cuisine.", audio: "", skills: "Cuisine sénégalaise, courses", verified: true },
+      { id: "worker-khadija-sow", name: "Khadija Sow", role: "Aide à domicile", experience: 4, availability: "Disponible", location: "Yoff, Dakar", phone: "+221 78 517 63 24", bio: "Je viens en aide aux personnes âgées ou à mobilité réduite pour les gestes du quotidien, l’entretien du logement et les courses. J’ai une approche calme, patiente et respectueuse.", audio: "", skills: "Aide à domicile, accompagnement", verified: true },
+      { id: "worker-marieme-fall", name: "Marième Fall", role: "Ménage & repassage", experience: 3, availability: "Indisponible", location: "Plateau, Dakar", phone: "+221 77 629 84 17", bio: "Je suis méticuleuse, ponctuelle et habituée aux exigences des appartements et bureaux. Je prends soin du linge, du rangement et des surfaces avec des produits adaptés.", audio: "", skills: "Ménage, repassage, bureau", verified: true },
+      { id: "worker-aminata-sarr", name: "Aminata Sarr", role: "Garde d’enfants", experience: 7, availability: "Disponible", location: "Ouakam, Dakar", phone: "+221 78 735 20 68", bio: "Je propose un accompagnement fiable pour les enfants, avec des jeux, une aide aux devoirs et des routines bienveillantes. Je m’adapte à l’âge et aux habitudes de chaque enfant.", audio: "", skills: "Garde d’enfants, éveil", verified: true }
     ];
 
     const byId = (id) => document.getElementById(id);
@@ -553,7 +579,7 @@
     }
 
     function isSenegalPhone(phone) {
-      return /^\+221 (77|76) \d{2} \d{2} \d{2}$/.test(String(phone).trim());
+      return /^\+221 (77|78) \d{3} \d{2} \d{2}$/.test(String(phone).trim());
     }
 
     function isAhmadDrame(user) {
@@ -608,12 +634,14 @@
         <article class="card">
           <div class="person">
             ${profile.photo ? `<img class="avatar" style="object-fit:cover" src="${escapeHtml(profile.photo)}" alt="">` : `<div class="avatar" aria-hidden="true">${escapeHtml(initials(profile.name))}</div>`}
-            <div><h3>${escapeHtml(profile.name)} ${profile.verified ? '<span aria-label="Profil vérifié">✓</span>' : ""}</h3><p>${escapeHtml(profile.role)} · ${escapeHtml(profile.location)}</p></div>
+            <div><h3>${escapeHtml(profile.name)}</h3><p>${escapeHtml(profile.role)} · ${escapeHtml(profile.location)}</p></div>
           </div>
           <div class="badges">
+            ${profile.verified ? '<span class="badge badge-available">✓ Profil vérifié</span>' : ""}
             <span class="badge">${escapeHtml(profile.experience)} an${Number(profile.experience) === 1 ? "" : "s"} d’expérience</span>
             ${profile.skills ? `<span class="badge">${escapeHtml(profile.skills)}</span>` : ""}
             <span class="badge ${profile.availability === "Disponible" ? "badge-available" : ""}">${escapeHtml(profile.availability)}</span>
+            <span class="badge">Présentation vocale</span>
           </div>
           <p class="bio">${escapeHtml(profile.bio)}</p>
           <div class="voice">${profile.audio
@@ -752,7 +780,7 @@
       byId("authName").required = mode === "signup";
       byId("authEmail").required = mode === "signup";
       byId("authPhone").type = mode === "signup" ? "tel" : "text";
-      if (mode === "signup") byId("authPhone").pattern = "\\+221 (77|76) [0-9]{2} [0-9]{2} [0-9]{2}";
+      if (mode === "signup") byId("authPhone").pattern = "\\+221 (77|78) [0-9]{3} [0-9]{2} [0-9]{2}";
       else byId("authPhone").removeAttribute("pattern");
       byId("authPhone").placeholder = mode === "signup" ? "+221 77 123 45 67" : "E-mail ou +221 77 123 45 67";
       byId("authIdentityLabel").textContent = mode === "signup" ? "Numéro de téléphone" : "E-mail ou numéro de téléphone";
@@ -783,7 +811,27 @@
       byId("profilePhone").value = currentUser.phone || "";
       byId("profileEmail").value = currentUser.email || "";
       byId("profileRole").value = currentUser.role === "admin" ? "Administrateur" : currentUser.role === "candidate" ? "Candidate" : "Client";
-      byId("profileCandidateLink").hidden = currentUser.role !== "candidate";
+      const isCandidate = currentUser.role === "candidate";
+      byId("profileCandidateFields").hidden = !isCandidate;
+      ["profileLocation", "profileSkills", "profileBio", "profileExperience"].forEach((id) => {
+        byId(id).required = isCandidate;
+      });
+      if (isCandidate) {
+        const profile = profiles.find((item) => item.ownerId === currentUser.id);
+        byId("profileLocation").value = profile ? profile.location : "";
+        byId("profileSkills").value = profile ? profile.skills || profile.role : "";
+        byId("profileAvailability").value = profile ? profile.availability : "Disponible";
+        byId("profileExperience").value = profile ? profile.experience : "0";
+        byId("profileBio").value = profile ? profile.bio : "";
+        candidateAudio = profile ? profile.audio || "" : "";
+        if (candidateAudio) byId("profileAudioPreview").src = candidateAudio;
+        else byId("profileAudioPreview").removeAttribute("src");
+        byId("profileAudioPreview").hidden = !candidateAudio;
+        byId("profileAudioPlay").disabled = !candidateAudio;
+        byId("profileRecordingStatus").textContent = candidateAudio
+          ? "Présentation vocale enregistrée. Vous pouvez la remplacer."
+          : "Aucune bio vocale enregistrée.";
+      }
       byId("profileOverlay").hidden = false;
       byId("profileName").focus();
     }
@@ -861,17 +909,13 @@
     byId("profileOpen").addEventListener("click", openProfile);
     byId("profileClose").addEventListener("click", hideProfile);
     byId("profileOverlay").addEventListener("click", (event) => { if (event.target === byId("profileOverlay")) hideProfile(); });
-    byId("profileCandidateLink").addEventListener("click", () => {
-      hideProfile();
-      byId("candidateDashboard").scrollIntoView({ behavior: "smooth" });
-    });
     byId("profileAccountForm").addEventListener("submit", (event) => {
       event.preventDefault();
       if (!currentUser) return;
       const phone = byId("profilePhone").value.trim();
       const email = normalizeEmail(byId("profileEmail").value);
       if (!isSenegalPhone(phone)) {
-        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 76 ... .. ..");
+        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 78 ... .. ..");
         return;
       }
       const users = loadUsers();
@@ -882,6 +926,35 @@
       if (users.some((user) => user.id !== currentUser.id && email && normalizeEmail(user.email || "") === email)) {
         showToast("Un autre compte utilise déjà cette adresse e-mail.");
         return;
+      }
+      let publicProfile = null;
+      if (currentUser.role === "candidate") {
+        const location = byId("profileLocation").value.trim();
+        if (!isDakarLocation(location)) {
+          showToast("Indiquez un quartier de Dakar, Sénégal.");
+          return;
+        }
+        const existing = profiles.find((item) => item.ownerId === currentUser.id);
+        publicProfile = {
+          ...(existing || {}),
+          id: existing ? existing.id : `worker-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`,
+          ownerId: currentUser.id,
+          name: byId("profileName").value.trim(),
+          role: byId("profileSkills").value.trim(),
+          skills: byId("profileSkills").value.trim(),
+          experience: Number(byId("profileExperience").value),
+          availability: byId("profileAvailability").value,
+          location,
+          phone,
+          bio: byId("profileBio").value.trim(),
+          photo: existing ? existing.photo || "" : "",
+          audio: candidateAudio,
+          verified: false
+        };
+        const nextProfiles = existing
+          ? profiles.map((item) => item.id === existing.id ? publicProfile : item)
+          : [...profiles, publicProfile];
+        if (!saveProfiles(nextProfiles)) return;
       }
       const nextUser = {
         ...currentUser,
@@ -897,7 +970,9 @@
       currentUser = ensureAhmadAdmin(currentUser);
       hideProfile();
       renderSession();
-      showToast("Votre profil a été mis à jour.");
+      renderProfiles();
+      renderAdminList();
+      showToast(publicProfile ? "Votre profil public a été mis à jour et sera vérifié." : "Votre profil a été mis à jour.");
     });
     byId("authModeToggle").addEventListener("click", () => openAuth(authMode === "login" ? "signup" : "login"));
     byId("forgotPasswordOpen").addEventListener("click", openPasswordRecovery);
@@ -940,7 +1015,7 @@
       if (authMode === "signup") {
         const email = normalizeEmail(byId("authEmail").value);
         if (!isSenegalPhone(identity)) {
-          showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 76 ... .. ..");
+          showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 78 ... .. ..");
           return;
         }
         const users = loadUsers();
@@ -1119,11 +1194,37 @@
         byId("candidateRecordingStatus").textContent = "Présentation vocale importée.";
       });
     });
+    byId("profileAudioFile").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("audio/")) {
+        showToast("Choisissez un fichier audio valide.");
+        event.target.value = "";
+        return;
+      }
+      loadFileAsDataUrl(file, (dataUrl) => {
+        candidateAudio = dataUrl;
+        byId("profileAudioPreview").src = dataUrl;
+        byId("profileAudioPreview").hidden = false;
+        byId("profileAudioPlay").disabled = false;
+        byId("profileRecordingStatus").textContent = "Présentation vocale importée, prête à être enregistrée.";
+      });
+    });
     byId("candidateAudioPlay").addEventListener("click", () => {
       if (candidateAudio) {
         byId("candidateAudioPreview").src = candidateAudio;
         byId("candidateAudioPreview").hidden = false;
         byId("candidateAudioPreview").play().catch((error) => {
+          console.error("Lecture de la bio vocale impossible :", error);
+          showToast("La bio vocale ne peut pas être lue.");
+        });
+      }
+    });
+    byId("profileAudioPlay").addEventListener("click", () => {
+      if (candidateAudio) {
+        byId("profileAudioPreview").src = candidateAudio;
+        byId("profileAudioPreview").hidden = false;
+        byId("profileAudioPreview").play().catch((error) => {
           console.error("Lecture de la bio vocale impossible :", error);
           showToast("La bio vocale ne peut pas être lue.");
         });
@@ -1147,6 +1248,10 @@
             byId("candidateAudioPreview").hidden = false;
             byId("candidateAudioPlay").disabled = false;
             byId("candidateRecordingStatus").textContent = "Bio vocale prête à être enregistrée.";
+            byId("profileAudioPreview").src = dataUrl;
+            byId("profileAudioPreview").hidden = false;
+            byId("profileAudioPlay").disabled = false;
+            byId("profileRecordingStatus").textContent = "Bio vocale prête à être enregistrée.";
           });
           candidateStream.getTracks().forEach((track) => track.stop());
           candidateStream = null;
@@ -1176,6 +1281,57 @@
     byId("candidateRecordStop").addEventListener("click", () => {
       if (candidateRecorder && candidateRecorder.state === "recording") candidateRecorder.stop();
     });
+    byId("profileRecordStart").addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        showToast("L’enregistrement audio n’est pas pris en charge par ce navigateur.");
+        return;
+      }
+      try {
+        candidateStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        candidateRecorder = new MediaRecorder(candidateStream);
+        candidateRecorder.addEventListener("dataavailable", (event) => { if (event.data.size) chunks.push(event.data); });
+        candidateRecorder.addEventListener("stop", () => {
+          const blob = new Blob(chunks, { type: candidateRecorder.mimeType || "audio/webm" });
+          loadFileAsDataUrl(blob, (dataUrl) => {
+            candidateAudio = dataUrl;
+            byId("candidateAudioPreview").src = dataUrl;
+            byId("candidateAudioPreview").hidden = false;
+            byId("candidateAudioPlay").disabled = false;
+            byId("candidateRecordingStatus").textContent = "Bio vocale prête à être enregistrée.";
+            byId("profileAudioPreview").src = dataUrl;
+            byId("profileAudioPreview").hidden = false;
+            byId("profileAudioPlay").disabled = false;
+            byId("profileRecordingStatus").textContent = "Bio vocale prête à être enregistrée.";
+          });
+          candidateStream.getTracks().forEach((track) => track.stop());
+          candidateStream = null;
+          byId("profileRecordStart").disabled = false;
+          byId("profileRecordStop").disabled = true;
+        });
+        candidateRecorder.addEventListener("error", () => {
+          if (candidateStream) candidateStream.getTracks().forEach((track) => track.stop());
+          candidateStream = null;
+          byId("profileRecordStart").disabled = false;
+          byId("profileRecordStop").disabled = true;
+          showToast("Une erreur est survenue pendant l’enregistrement.");
+        });
+        candidateRecorder.start();
+        byId("profileRecordStart").disabled = true;
+        byId("profileRecordStop").disabled = false;
+        byId("profileRecordingStatus").textContent = "Enregistrement en cours…";
+      } catch (error) {
+        console.error("Accès au micro refusé ou indisponible :", error);
+        if (candidateStream) candidateStream.getTracks().forEach((track) => track.stop());
+        candidateStream = null;
+        byId("profileRecordStart").disabled = false;
+        byId("profileRecordStop").disabled = true;
+        showToast("Accès au micro refusé ou indisponible. Autorisez le micro et réessayez.");
+      }
+    });
+    byId("profileRecordStop").addEventListener("click", () => {
+      if (candidateRecorder && candidateRecorder.state === "recording") candidateRecorder.stop();
+    });
     byId("candidateForm").addEventListener("submit", (event) => {
       event.preventDefault();
       if (!currentUser || currentUser.role !== "candidate") {
@@ -1186,7 +1342,7 @@
       const phone = byId("candidatePhone").value.trim();
       const location = byId("candidateLocation").value.trim();
       if (!isSenegalPhone(phone)) {
-        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 76 ... .. ..");
+        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 78 ... .. ..");
         return;
       }
       if (!isDakarLocation(location)) {
@@ -1235,7 +1391,7 @@
       const phone = byId("workerPhone").value.trim();
       const location = byId("workerLocation").value.trim();
       if (!isSenegalPhone(phone)) {
-        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 76 ... .. ..");
+        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 78 ... .. ..");
         return;
       }
       if (!isDakarLocation(location)) {
