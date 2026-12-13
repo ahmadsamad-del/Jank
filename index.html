@@ -40,8 +40,9 @@
     .topbar { background: var(--white); border-bottom: 1px solid var(--line); }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .nav-links { display: flex; align-items: center; gap: 22px; margin-left: auto; }
-    .nav-links a { color: var(--muted); font-size: .93rem; font-weight: 700; text-decoration: none; }
+    .nav-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .93rem; font-weight: 700; text-decoration: none; }
     .nav-links a:hover { color: var(--green); }
+    .nav-links svg, .nav-actions svg { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.35rem; font-weight: 850; letter-spacing: -.06em; }
     .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; background: var(--green); color: white; font-size: 1.15rem; }
     .brand span:last-child span { color: var(--orange); }
@@ -164,7 +165,9 @@
       .brand-mark { width: 34px; height: 34px; }
       .nav { flex-wrap: wrap; padding-block: 10px; }
       .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 10px; padding-top: 5px; }
-      .nav-links a { font-size: .82rem; }
+      .nav-links a { flex-direction: column; gap: 3px; font-size: .76rem; }
+      .nav-links svg { width: 18px; height: 18px; flex-basis: 18px; }
+      .nav-actions { width: 100%; flex-wrap: wrap; }
       .nav-actions .button { padding-inline: 12px; font-size: .87rem; }
       .hero-inner { grid-template-columns: 1fr; gap: 30px; padding-block: 45px 42px; }
       .hero-photo { height: min(390px, 85vw); }
@@ -195,13 +198,36 @@
         <span>JANX<span>.</span></span>
       </a>
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a><a href="#profils">Annuaire</a><a href="#messages" id="messagesNav">Messages</a>
+        <a href="#accueil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10v10h13V10"></path><path d="M9.5 20v-6h5v6"></path></svg>
+          <span>Accueil</span>
+        </a>
+        <a href="#profils">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+          <span>Recherche</span>
+        </a>
+        <a href="#messages" id="messagesNav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"></path><path d="M8 9h8M8 12h5"></path></svg>
+          <span>Messages</span>
+        </a>
       </nav>
       <nav class="nav-actions" aria-label="Navigation principale">
-        <button class="button button-light button-small" id="authOpen" type="button">Connexion</button>
-        <button class="button button-light button-small" id="profileOpen" type="button" hidden>Mon profil</button>
-        <button class="button button-small" id="adminOpen" type="button" hidden>Espace Admin</button>
-        <button class="button button-light button-small" id="logoutButton" type="button" hidden>Déconnexion</button>
+        <button class="button button-light button-small" id="authOpen" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+          <span>Connexion</span>
+        </button>
+        <button class="button button-light button-small" id="profileOpen" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+          <span>Réglages du profil</span>
+        </button>
+        <button class="button button-small" id="adminOpen" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span>Espace Admin</span>
+        </button>
+        <button class="button button-light button-small" id="logoutButton" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5"></path><path d="M14 8l4 4-4 4M18 12H9"></path></svg>
+          <span>Déconnexion</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -289,7 +315,7 @@
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> JANX · La confiance commence par une rencontre.</span>
       <span>À Dakar, Sénégal : des profils près de vous, de Sacré-Cœur à Yoff.</span>
-      <span><a href="#accueil">Accueil</a> · <a href="#profils">Annuaire</a> · <a href="mailto:bonjour@janx.sn">bonjour@janx.sn</a></span>
+      <span><a href="#accueil">Accueil</a> · <a href="#profils">Recherche</a> · <a href="mailto:bonjour@janx.sn">bonjour@janx.sn</a></span>
       <span>Prototype local : vos données restent dans ce navigateur.</span>
     </div>
   </footer>
@@ -322,15 +348,15 @@
 
   <section class="overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileTitle" hidden>
     <div class="panel">
-      <div class="panel-head"><div><h2 id="profileTitle">Mon profil</h2><p>Consultez et modifiez les informations de votre compte.</p></div><button class="icon-button" id="profileClose" type="button" aria-label="Fermer">×</button></div>
+      <div class="panel-head"><div><h2 id="profileTitle">Réglages du profil</h2><p>Modifiez vos informations, votre quartier à Dakar, votre téléphone et votre présentation.</p></div><button class="icon-button" id="profileClose" type="button" aria-label="Fermer">×</button></div>
       <form id="profileAccountForm">
         <div class="form-grid">
           <div class="form-field"><label for="profileName">Nom complet</label><input id="profileName" maxlength="80" autocomplete="name" required></div>
-          <div class="form-field"><label for="profilePhone">Numéro de téléphone</label><input id="profilePhone" type="tel" maxlength="30" autocomplete="tel" required pattern="\+221 (77|78) [0-9]{3} [0-9]{2} [0-9]{2}" placeholder="+221 77 123 45 67"></div>
+          <div class="form-field"><label for="profilePhone">Numéro de téléphone</label><input id="profilePhone" type="tel" maxlength="30" autocomplete="tel" placeholder="+221 77 123 45 67"></div>
           <div class="form-field form-field-full"><label for="profileEmail">Adresse e-mail</label><input id="profileEmail" type="email" maxlength="254" autocomplete="email"></div>
           <div class="form-field form-field-full"><label for="profileRole">Rôle du compte</label><input id="profileRole" readonly></div>
         </div>
-        <p class="form-note">Format accepté : +221 77 ... .. .. ou +221 78 ... .. ..</p>
+        <p class="form-note">Le numéro est facultatif. Saisissez-le dans le format qui vous convient.</p>
         <section class="profile-section" id="profileCandidateFields" hidden aria-labelledby="profilePublicTitle">
           <h3 id="profilePublicTitle">Informations publiques</h3>
           <p>Ces informations apparaissent dans l’annuaire JANX.</p>
@@ -724,7 +750,7 @@
     function renderSession() {
       currentUser = ensureAhmadAdmin(currentUser);
       const loggedIn = Boolean(currentUser);
-      byId("authOpen").textContent = loggedIn ? `Bonjour ${currentUser.name || "!"}` : "Connexion";
+      byId("authOpen").querySelector("span").textContent = loggedIn ? `Bonjour ${currentUser.name || "!"}` : "Connexion";
       byId("profileOpen").hidden = !loggedIn;
       byId("logoutButton").hidden = !loggedIn;
       byId("candidateDashboard").hidden = !loggedIn || currentUser.role !== "candidate";
@@ -914,12 +940,8 @@
       if (!currentUser) return;
       const phone = byId("profilePhone").value.trim();
       const email = normalizeEmail(byId("profileEmail").value);
-      if (!isSenegalPhone(phone)) {
-        showToast("Utilisez un numéro sénégalais au format +221 77 ... .. .. ou +221 78 ... .. ..");
-        return;
-      }
       const users = loadUsers();
-      if (users.some((user) => user.id !== currentUser.id && normalizePhone(user.phone) === normalizePhone(phone))) {
+      if (phone && users.some((user) => user.id !== currentUser.id && normalizePhone(user.phone) === normalizePhone(phone))) {
         showToast("Un autre compte utilise déjà ce numéro.");
         return;
       }
